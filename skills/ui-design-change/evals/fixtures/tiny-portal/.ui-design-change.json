@@ -1,0 +1,145 @@
+{
+  "schema_version": 1,
+  "project": "example-portal",
+  "gates": {
+    "information_model": {
+      "sources": [
+        "docs/architecture.md",
+        "docs/domain-model.json",
+        "docs/openapi.json",
+        "docs/information-architecture.md",
+        "src/ui/manifest.json"
+      ],
+      "notes": "The screen manifest maps each route to an architecture-owned entity, capability and API operation."
+    },
+    "design_source": {
+      "sources": [
+        "docs/mockups/portal.html",
+        "docs/information-architecture.md",
+        "src/ui/manifest.json"
+      ]
+    },
+    "style_consistency": {
+      "sources": [
+        "docs/design-system.md",
+        "src/styles/tokens.css",
+        "src/ui/primitives.mjs",
+        "docs/mockups/portal.html"
+      ]
+    }
+  },
+  "owners": [
+    {
+      "fact": "tokens",
+      "source": "src/styles/tokens.css",
+      "mirrors": ["docs/mockups/portal.html"],
+      "sync": {
+        "direction": "app->mockup",
+        "command": "npm run sync:mockup",
+        "check": "npm run verify:mockup"
+      }
+    },
+    {
+      "fact": "screen manifest and IA",
+      "source": "src/ui/manifest.json",
+      "mirrors": ["docs/mockups/portal.html", "docs/information-architecture.md"],
+      "sync": {
+        "direction": "app->mockup",
+        "command": "npm run sync:mockup",
+        "check": "npm run verify:mockup"
+      },
+      "notes": "sync updates the managed mock-up block; the IA table is checked by verify:docs."
+    }
+  ],
+  "checks": [
+    {
+      "id": "model",
+      "command": "npm run verify:model",
+      "kind": "model",
+      "gate": "information_model",
+      "cost": "targeted",
+      "proves": "screen manifest, rendered columns and mock-up use architecture-owned entities, capabilities and API operations",
+      "when": {
+        "paths": ["src/ui/**", "docs/mockups/**", "docs/openapi.json", "docs/domain-model.json"],
+        "flags": ["model", "screen"]
+      }
+    },
+    {
+      "id": "unit",
+      "command": "npm run test:unit",
+      "kind": "test",
+      "gate": "cross-cutting",
+      "cost": "targeted",
+      "proves": "rendered UI/data behavior for the touched screen",
+      "when": {
+        "paths": ["src/ui/**", "tests/**"]
+      }
+    },
+    {
+      "id": "style",
+      "command": "npm run verify:style",
+      "kind": "style",
+      "gate": "style_consistency",
+      "cost": "targeted",
+      "proves": "tokens, primitives and theme parity have no app-local dialect",
+      "when": {
+        "paths": ["src/ui/**", "src/styles/**", "docs/mockups/**"],
+        "flags": ["style", "tokens", "theme"]
+      }
+    },
+    {
+      "id": "mockup",
+      "command": "npm run verify:mockup",
+      "kind": "mockup",
+      "gate": "design_source",
+      "cost": "package",
+      "proves": "managed mock-up contract (tokens, screen identity) matches the app",
+      "when": {
+        "paths": ["docs/mockups/**", "src/ui/manifest.json", "src/styles/tokens.css"],
+        "flags": ["mockup", "design-source"]
+      }
+    },
+    {
+      "id": "a11y",
+      "command": "npm run verify:a11y",
+      "kind": "a11y",
+      "gate": "style_consistency",
+      "cost": "package",
+      "proves": "static accessibility and semantic checks for changed UI",
+      "when": {
+        "paths": ["src/ui/**", "docs/mockups/**"],
+        "flags": ["a11y"]
+      }
+    },
+    {
+      "id": "docs",
+      "command": "npm run verify:docs",
+      "kind": "docs",
+      "gate": "design_source",
+      "cost": "targeted",
+      "proves": "doc links, IA mirror and design-system token table match their owners",
+      "when": {
+        "paths": ["docs/**", "README.md"]
+      }
+    },
+    {
+      "id": "verify-all",
+      "command": "npm run verify:all",
+      "kind": "aggregate",
+      "gate": "cross-cutting",
+      "cost": "full",
+      "proves": "aggregate model, unit, style, a11y, mock-up and docs chain",
+      "when": {
+        "paths": ["src/ui/manifest.json", "src/styles/tokens.css"],
+        "flags": ["shared-seam", "full", "theme-contract", "manifest-contract"]
+      }
+    }
+  ],
+  "layers": [
+    {"name": "Gate 1 - information model", "when": "screen/field/action/state", "check": "model"},
+    {"name": "Gate 2 - design source", "when": "mock-up/IA/manifest/docs changed", "check": "mockup, docs"},
+    {"name": "Gate 3 - style", "when": "screen/token/theme/component changed", "check": "style, a11y"},
+    {"name": "Cross-cutting", "when": "source or tests changed", "check": "unit"},
+    {"name": "Aggregate", "when": "shared manifest/theme contract or release surface", "check": "verify-all"}
+  ]
+}

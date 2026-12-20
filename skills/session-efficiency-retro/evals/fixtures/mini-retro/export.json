@@ -1,0 +1,331 @@
+{
+  "schema_version": 1,
+  "source": {
+    "adapter": "export",
+    "store": "mini-retro/export.json",
+    "project_id": "mini-retro",
+    "generated_at": "2026-11-20T00:00:00Z"
+  },
+  "scope": {
+    "exclude_sessions": [
+      "ses_live_retro"
+    ],
+    "exclude_titles": [],
+    "excluded_sessions_count": 1
+  },
+  "sessions": [
+    {
+      "id": "ses_feature_1",
+      "parent_id": null,
+      "title": "Feature - Todo batch workflow",
+      "created_ms": 1794301200000,
+      "updated_ms": 1794304800000
+    },
+    {
+      "id": "ses_feature_1_sub",
+      "parent_id": "ses_feature_1",
+      "title": "Todo probe subagent",
+      "created_ms": 1794301800000,
+      "updated_ms": 1794304200000
+    },
+    {
+      "id": "ses_refactor",
+      "parent_id": null,
+      "title": "Refactor - Todo store cleanup",
+      "created_ms": 1794474000000,
+      "updated_ms": 1794477600000
+    },
+    {
+      "id": "ses_refactor_sub",
+      "parent_id": "ses_refactor",
+      "title": "Todo test runner subagent",
+      "created_ms": 1794474300000,
+      "updated_ms": 1794476000000
+    },
+    {
+      "id": "ses_docs",
+      "parent_id": null,
+      "title": "Docs - Retro notes",
+      "created_ms": 1794646800000,
+      "updated_ms": 1794650400000
+    },
+    {
+      "id": "ses_release",
+      "parent_id": null,
+      "title": "Release - Packaging audit",
+      "created_ms": 1794819600000,
+      "updated_ms": 1794823200000
+    }
+  ],
+  "messages": [
+    {
+      "id": "m1",
+      "session_id": "ses_feature_1",
+      "created_ms": 1794301210000,
+      "completed_ms": 1794301230000,
+      "tools": [
+        {
+          "name": "shell",
+          "status": "completed",
+          "command": "grep -R TODO src"
+        },
+        {
+          "name": "read",
+          "status": "completed"
+        }
+      ]
+    },
+    {
+      "id": "m2",
+      "session_id": "ses_feature_1",
+      "created_ms": 1794301260000,
+      "completed_ms": 1794301275000,
+      "tools": [
+        {
+          "name": "shell",
+          "status": "completed",
+          "command": "grep -R TODO src"
+        }
+      ]
+    },
+    {
+      "id": "m3",
+      "session_id": "ses_feature_1",
+      "created_ms": 1794301320000,
+      "completed_ms": 1794301345000,
+      "tools": [
+        {
+          "name": "shell",
+          "status": "completed",
+          "command": "grep -R TODO src"
+        },
+        {
+          "name": "shell",
+          "status": "completed",
+          "command": "node --test"
+        }
+      ]
+    },
+    {
+      "id": "m4",
+      "session_id": "ses_feature_1",
+      "created_ms": 1794301500000,
+      "completed_ms": 1794301600000,
+      "tools": [
+        {
+          "name": "read",
+          "status": "completed"
+        },
+        {
+          "name": "question",
+          "status": "completed",
+          "ran_ms": 1794301505000,
+          "completed_ms": 1794301595000
+        }
+      ]
+    },
+    {
+      "id": "m5",
+      "session_id": "ses_feature_1_sub",
+      "created_ms": 1794301810000,
+      "completed_ms": 1794301820000,
+      "tools": [
+        {
+          "name": "shell",
+          "status": "completed",
+          "command": "grep -R TODO src"
+        }
+      ]
+    },
+    {
+      "id": "m6",
+      "session_id": "ses_feature_1_sub",
+      "created_ms": 1794301860000,
+      "completed_ms": 1794301878000,
+      "tools": [
+        {
+          "name": "shell",
+          "status": "completed",
+          "command": "git status --short"
+        },
+        {
+          "name": "read",
+          "status": "completed"
+        }
+      ]
+    },
+    {
+      "id": "m7",
+      "session_id": "ses_refactor",
+      "created_ms": 1794474010000,
+      "completed_ms": 1794474032000,
+      "tools": [
+        {
+          "name": "shell",
+          "status": "completed",
+          "command": "grep -R TODO src"
+        },
+        {
+          "name": "read",
+          "status": "completed"
+        }
+      ]
+    },
+    {
+      "id": "m8",
+      "session_id": "ses_refactor",
+      "created_ms": 1794474060000,
+      "completed_ms": 1794474072000,
+      "tools": [
+        {
+          "name": "shell",
+          "status": "completed",
+          "command": "grep -R TODO src"
+        }
+      ]
+    },
+    {
+      "id": "m9",
+      "session_id": "ses_refactor",
+      "created_ms": 1794474200000,
+      "completed_ms": 1794474300000,
+      "tools": [
+        {
+          "name": "grep",
+          "status": "completed"
+        },
+        {
+          "name": "question",
+          "status": "completed",
+          "ran_ms": 1794474205000,
+          "completed_ms": 1794474295000
+        }
+      ]
+    },
+    {
+      "id": "m10",
+      "session_id": "ses_refactor_sub",
+      "created_ms": 1794474310000,
+      "completed_ms": 1794474324000,
+      "tools": [
+        {
+          "name": "read",
+          "status": "completed"
+        },
+        {
+          "name": "read",
+          "status": "completed"
+        }
+      ]
+    },
+    {
+      "id": "m11",
+      "session_id": "ses_docs",
+      "created_ms": 1794646810000,
+      "completed_ms": 1794646826000,
+      "tools": [
+        {
+          "name": "skill",
+          "status": "completed",
+          "skill": "session-efficiency-retro"
+        }
+      ]
+    },
+    {
+      "id": "m12",
+      "session_id": "ses_docs",
+      "created_ms": 1794646860000,
+      "completed_ms": 1794646880000,
+      "tools": [
+        {
+          "name": "shell",
+          "status": "completed",
+          "command": "git log -1 --oneline"
+        },
+        {
+          "name": "read",
+          "status": "completed"
+        }
+      ]
+    },
+    {
+      "id": "m13",
+      "session_id": "ses_release",
+      "created_ms": 1794819610000,
+      "completed_ms": 1794819634000,
+      "tools": [
+        {
+          "name": "shell",
+          "status": "completed",
+          "command": "npm pack --dry-run"
+        },
+        {
+          "name": "read",
+          "status": "completed"
+        }
+      ]
+    },
+    {
+      "id": "m14",
+      "session_id": "ses_release",
+      "created_ms": 1794819660000,
+      "completed_ms": 1794819668000,
+      "tools": [
+        {
+          "name": "read",
+          "status": "error",
+          "error": "file not found"
+        }
+      ]
+    },
+    {
+      "id": "m_incomplete",
+      "session_id": "ses_feature_1",
+      "created_ms": 1794302100000,
+      "tools": [
+        {
+          "name": "shell",
+          "status": "completed",
+          "command": "grep -R TODO src"
+        }
+      ]
+    }
+  ],
+  "user_messages": [
+    {
+      "id": "u1",
+      "session_id": "ses_feature_1",
+      "created_ms": 1794301201000
+    },
+    {
+      "id": "u2",
+      "session_id": "ses_refactor",
+      "created_ms": 1794474001000
+    },
+    {
+      "id": "u3",
+      "session_id": "ses_docs",
+      "created_ms": 1794646801000
+    },
+    {
+      "id": "u4",
+      "session_id": "ses_release",
+      "created_ms": 1794819601000
+    }
+  ],
+  "compactions": [
+    {
+      "id": "cmp_1",
+      "session_id": "ses_feature_1",
+      "created_ms": 1794301700000
+    },
+    {
+      "id": "cmp_2",
+      "session_id": "ses_feature_1",
+      "created_ms": 1794302150000
+    }
+  ],
+  "adapter_notes": {
+    "tool_storage": "union per message"
+  }
+}

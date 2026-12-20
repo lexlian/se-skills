@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "project": "TODO: replace with this repository's name",
+  "gates": {
+    "information_model": {
+      "sources": ["docs/architecture.md", "docs/domain-model.json", "docs/openapi.json"],
+      "notes": "TODO: point at this repository's real architecture, domain and API contracts"
+    },
+    "design_source": {
+      "sources": ["docs/mockups/", "docs/information-architecture.md"],
+      "notes": "TODO: point at the reference mock-ups and IA/screen manifest"
+    },
+    "style_consistency": {
+      "sources": ["docs/design-system.md", "src/styles/"],
+      "notes": "TODO: point at the design system, tokens and shared primitives"
+    }
+  },
+  "owners": [],
+  "checks": [
+    {
+      "id": "model",
+      "command": "TODO: replace with the repository's information-model check",
+      "kind": "model",
+      "gate": "information_model",
+      "cost": "targeted",
+      "proves": "screens, fields and actions map to architecture-owned entities, capabilities and API operations",
+      "when": {"paths": ["src/**", "docs/mockups/**"], "flags": ["model", "screen"]}
+    },
+    {
+      "id": "unit",
+      "command": "TODO: replace with the repository's targeted UI test command",
+      "kind": "test",
+      "gate": "cross-cutting",
+      "cost": "targeted",
+      "proves": "rendered UI/data behaviour for the touched screen",
+      "when": {"paths": ["src/**", "tests/**"], "flags": ["screen"]}
+    },
+    {
+      "id": "style",
+      "command": "TODO: replace with the repository's style/token check",
+      "kind": "style",
+      "gate": "style_consistency",
+      "cost": "targeted",
+      "proves": "tokens, primitives and theme parity have no app-local dialect",
+      "when": {"paths": ["src/**", "docs/mockups/**"], "flags": ["style", "tokens", "theme"]}
+    },
+    {
+      "id": "docs",
+      "command": "TODO: replace with the repository's docs/design-source check",
+      "kind": "docs",
+      "gate": "design_source",
+      "cost": "targeted",
+      "proves": "doc links, design surfaces and shipped-state claims are current",
+      "when": {"paths": ["docs/**", "README.md"], "flags": ["mockup", "design-source"]}
+    }
+  ],
+  "layers": []
+}

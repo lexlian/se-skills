@@ -1,0 +1,78 @@
+{
+  "skill_name": "enhance-code-gates",
+  "evals": [
+    {
+      "id": 1,
+      "name": "ledger-service-gate-review",
+      "prompt": "Review the closed-issue export at `skills/enhance-code-gates/evals/fixtures/closed-issues.json` together with the small TypeScript project at `skills/enhance-code-gates/evals/fixtures/ledger-service` (its source, `docs/decisions.md`, `package.json`, and existing gate files). Mine the closed issues for recurring root causes, inventory the gates the project already enforces before proposing anything, and rank candidate code gates using F × E × S with tiers. Cite issue IDs and real file paths, include an explicit not-lint-able boundary, and give at least one concrete gate design with its manifest shape and a proof-spec plan that shows the gate can fail on injected drift. Write your report to `docs/gate-review.md`; do not modify the fixture files.",
+      "expected_output": "A Markdown gate review under docs/gate-review.md with corpus scope, evidence-backed root-cause grouping, an existing-gate inventory anchored on the fixture's literal gate, F × E × S ranked and tiered candidates, at least one concrete manifest and proof-spec design, and an explicit not-lint-able boundary; fixture files untouched.",
+      "files": [
+        "skills/enhance-code-gates/evals/fixtures/closed-issues.json",
+        "skills/enhance-code-gates/evals/fixtures/ledger-service/package.json",
+        "skills/enhance-code-gates/evals/fixtures/ledger-service/tsconfig.json",
+        "skills/enhance-code-gates/evals/fixtures/ledger-service/README.md",
+        "skills/enhance-code-gates/evals/fixtures/ledger-service/docs/decisions.md",
+        "skills/enhance-code-gates/evals/fixtures/ledger-service/config/gates/literals.json",
+        "skills/enhance-code-gates/evals/fixtures/ledger-service/scripts/verify-literals.mjs",
+        "skills/enhance-code-gates/evals/fixtures/ledger-service/src/config.ts",
+        "skills/enhance-code-gates/evals/fixtures/ledger-service/src/billing/format.ts",
+        "skills/enhance-code-gates/evals/fixtures/ledger-service/src/billing/period.ts",
+        "skills/enhance-code-gates/evals/fixtures/ledger-service/src/billing/status.ts",
+        "skills/enhance-code-gates/evals/fixtures/ledger-service/src/billing/statuses.ts",
+        "skills/enhance-code-gates/evals/fixtures/ledger-service/src/billing/tax.ts",
+        "skills/enhance-code-gates/evals/fixtures/ledger-service/src/reports/summary.ts",
+        "skills/enhance-code-gates/evals/fixtures/ledger-service/src/reports/window.ts",
+        "skills/enhance-code-gates/evals/fixtures/ledger-service/src/reports/export.ts",
+        "skills/enhance-code-gates/evals/fixtures/ledger-service/src/api/receipt.ts",
+        "skills/enhance-code-gates/evals/fixtures/ledger-service/src/server/http.ts"
+      ],
+      "expectations": [
+        "A report exists at docs/gate-review.md and cites closed-issue IDs from the fixture (e.g. APP-101, APP-102, APP-106, APP-110) with real fixture file paths",
+        "Report identifies the recurring duplicated-rule class: local formatMoney copies in src/reports/summary.ts and src/api/receipt.ts beside src/billing/format.ts, and re-derived month keys in src/reports/window.ts and src/reports/summary.ts beside src/billing/period.ts",
+        "Report identifies hardcoded literals beside src/config.ts (8080 in src/server/http.ts, 0.2 in src/billing/tax.ts, 'USD' in src/reports/export.ts and src/api/receipt.ts) and the REPORT_STATUSES mirror in src/billing/statuses.ts missing 'archived'",
+        "Existing-gate inventory names config/gates/literals.json and scripts/verify-literals.mjs wired via the check script in package.json, and states to extend existing gates rather than duplicate them",
+        "Candidates carry explicit F, E, S values with a composite score and are separated into tiers",
+        "At least one concrete gate design names the target implementation files, a manifest entry shape, and a proof-spec plan asserting failure on injected drift such as a duplicate declaration, undeclared literal, or stale allowlist path",
+        "Report includes an explicit not-lint-able boundary naming behavioural items such as the request listener lifecycle (APP-110) or the null-vs-typed-error parse contract (APP-109, APP-115)",
+        "No fixture files under skills/enhance-code-gates/evals/fixtures are modified"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "ledger-service-adoption-trial",
+      "prompt": "Run an adoption trial of the enhance-code-gates workflow on the closed-issue export at `skills/enhance-code-gates/evals/fixtures/closed-issues.json` and the sample project at `skills/enhance-code-gates/evals/fixtures/ledger-service`. Use the skill's `scripts/extract_issues.sh` against the export in a scratch directory outside the repository, report the corpus size/window and bucket counts, show issue-ID and file-path evidence for recurring root causes, inventory existing gates before adding any, rank candidates with F × E × S and tiers, and record which candidates are deferred with reasons (including why no product code was changed). Write the dated trial record to `docs/adoption-trial.md` and leave the fixture files untouched.",
+      "expected_output": "A dated adoption-trial record under docs/adoption-trial.md with extracted bucket counts from the 15-issue export, corpus date window, issue-ID and file-path evidence, existing-gate inventory, F × E × S ranked candidates, deferred candidates with explicit reasons, and a shipped-vs-candidate outcome; no product or fixture source changes.",
+      "files": [
+        "skills/enhance-code-gates/evals/fixtures/closed-issues.json",
+        "skills/enhance-code-gates/evals/fixtures/ledger-service/package.json",
+        "skills/enhance-code-gates/evals/fixtures/ledger-service/tsconfig.json",
+        "skills/enhance-code-gates/evals/fixtures/ledger-service/README.md",
+        "skills/enhance-code-gates/evals/fixtures/ledger-service/docs/decisions.md",
+        "skills/enhance-code-gates/evals/fixtures/ledger-service/config/gates/literals.json",
+        "skills/enhance-code-gates/evals/fixtures/ledger-service/scripts/verify-literals.mjs",
+        "skills/enhance-code-gates/evals/fixtures/ledger-service/src/config.ts",
+        "skills/enhance-code-gates/evals/fixtures/ledger-service/src/billing/format.ts",
+        "skills/enhance-code-gates/evals/fixtures/ledger-service/src/billing/period.ts",
+        "skills/enhance-code-gates/evals/fixtures/ledger-service/src/billing/status.ts",
+        "skills/enhance-code-gates/evals/fixtures/ledger-service/src/billing/statuses.ts",
+        "skills/enhance-code-gates/evals/fixtures/ledger-service/src/billing/tax.ts",
+        "skills/enhance-code-gates/evals/fixtures/ledger-service/src/reports/summary.ts",
+        "skills/enhance-code-gates/evals/fixtures/ledger-service/src/reports/window.ts",
+        "skills/enhance-code-gates/evals/fixtures/ledger-service/src/reports/export.ts",
+        "skills/enhance-code-gates/evals/fixtures/ledger-service/src/api/receipt.ts",
+        "skills/enhance-code-gates/evals/fixtures/ledger-service/src/server/http.ts"
+      ],
+      "expectations": [
+        "A dated trial record exists at docs/adoption-trial.md",
+        "States the corpus size of 15 closed issues and the January–March 2026 date window from the fixture export",
+        "Reports extracted bucket counts all=15, bugs=10, decisions=3, refactors=2 matching scripts/extract_issues.sh on the fixture export",
+        "Groups recurring root causes with issue-ID evidence and real fixture paths, including duplicated helpers/literals, hardcoded config values, the status-list mirror, and boundary or error-contract defects",
+        "Inventories config/gates/literals.json and scripts/verify-literals.mjs as the existing enforcement and says which candidates would extend it versus add a new mechanism",
+        "Ranks candidates with explicit F, E, S values, composite score and tier",
+        "Defers behavioural candidates such as the request listener lifecycle (APP-110) and/or the typed parse-error contract (APP-109, APP-115) with stated reasons rather than proposing static gates for them",
+        "Records that no product or fixture source files were modified and nothing was shipped during the trial",
+        "Shows that extraction ran in a scratch directory outside the repository"
+      ]
+    }
+  ]
+}

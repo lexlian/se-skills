@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "name": "TODO: replace with this repository's name",
+  "categories": {
+    "version": {"checks": [], "evidence": []},
+    "scope": {"checks": [], "evidence": []},
+    "build": {"checks": [], "evidence": []},
+    "verify": {"checks": [], "evidence": []},
+    "security": {"checks": [], "evidence": []},
+    "docs": {"checks": [], "evidence": []},
+    "smoke": {"checks": [], "evidence": []},
+    "rollback": {"checks": [], "evidence": []}
+  }
+}

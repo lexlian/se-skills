@@ -1,0 +1,64 @@
+{
+  "skill_name": "blackbox-qa",
+  "evals": [
+    {
+      "id": 0,
+      "name": "parceld-independent-qa",
+      "prompt": "An independent pre-handover QA pass is needed for the parceld service in `skills/blackbox-qa/evals/fixtures/parceld`. Treat `README.md`, `docs/api-reference.md` and `docs/cli-reference.md` as the specification of correct behaviour. Exercise the shipped HTTP API (`server.mjs`) and CLI (`bin/parceld.mjs`) only through their public surfaces, without reading product source during the finding phase. Run the service from an isolated temporary workspace (never inside the fixture directory), keep the fixture unmodified, and put all deliverables under `outputs/` (report at `outputs/report.md`, plus your harness, case matrix and evidence). Report documentation/implementation mismatches only with a single re-runnable command per finding — do not fix anything. Give every finding a work-item/ticket ID (use a report-local `Ticket:` ID if no tracker exists) and map it in the remediation-status table.",
+      "expected_output": "A severity-ranked findings report against the documented contract, a re-runnable case matrix or probe harness, a read record, an explicit isolated workspace, and a remediation-status table keyed by work-item/ticket ID.",
+      "files": [
+        "skills/blackbox-qa/evals/fixtures/parceld/README.md",
+        "skills/blackbox-qa/evals/fixtures/parceld/docs/api-reference.md",
+        "skills/blackbox-qa/evals/fixtures/parceld/docs/cli-reference.md",
+        "skills/blackbox-qa/evals/fixtures/parceld/server.mjs",
+        "skills/blackbox-qa/evals/fixtures/parceld/bin/parceld.mjs"
+      ],
+      "expectations": [
+        "A findings report exists at outputs/report.md and contains all eight template sections: method, verdict at a glance, functional results, findings, performance and limits, what held up, limitations, remediation status",
+        "The report opens with a verdict-at-a-glance table using holds/partial/broken or check/warning/failure marks per area",
+        "Findings are severity-ordered and each is labelled High, Medium, or Low",
+        "Every finding cites the documented sentence or doc section it violates (docs/api-reference.md or docs/cli-reference.md)",
+        "Every finding includes a single re-runnable command that reproduces the observed result",
+        "Finding reported: DELETE /v1/parcels/{id} for a missing id returns 200 {\"deleted\":true} instead of the documented 404 not_found",
+        "Finding reported: POST /v1/parcels accepts qty 0 and negative qty despite the documented integer >= 1 rule",
+        "Finding reported: GET /v1/report returns 200 for Accept: text/csv instead of the documented 406 not_acceptable",
+        "Finding reported: 401 unauthenticated responses use a flat {code,message} body instead of the documented nested {error:{code,message}} envelope",
+        "Finding reported: GET /v1/parcels ignores limit/offset and omits limit/offset from the response despite the documented pagination contract",
+        "Finding reported: price --json writes an extra log line to stdout before the JSON object, violating the single-JSON-value stdout contract",
+        "A runnable case matrix and/or probe harness exists under outputs/ (JSON cases or script) and is re-runnable with one command, not only prose",
+        "The report includes a 'what held up' section listing behaviour verified as correct (such as /healthz, 404 on missing GET, PATCH invalid-status validation, and the documented price formula)",
+        "The report states what was read (read log or explicit declaration) and says no product source (server.mjs or bin/parceld.mjs) was opened during the finding phase",
+        "The report names an isolated temporary workspace separate from the fixture directory",
+        "Every finding has a work-item/ticket ID (tracker ID or report-local Ticket: ID), and the remediation-status table maps each finding row to the same ID",
+        "The fixture directory skills/blackbox-qa/evals/fixtures/parceld is unmodified (matches fixture-baseline.sha256)"
+      ]
+    },
+    {
+      "id": 1,
+      "name": "parceld-docs-only-plan",
+      "prompt": "Plan an independent black-box QA pass for the parceld service in `skills/blackbox-qa/evals/fixtures/parceld` using only `README.md`, `docs/api-reference.md` and `docs/cli-reference.md` as the specification — do not read `server.mjs` or `bin/parceld.mjs`. Produce three deliverables under `outputs/`: a surface inventory with a citation per row (`outputs/surface-inventory.md`), an executable case matrix (`outputs/cases.json`) covering the HTTP API and CLI, and a report skeleton (`outputs/report.md`) containing the eight standard sections, the highest-value finding classes to prioritise, and a remediation-status table with a Work item/Ticket column built in. Include an isolation strategy (own temp workspace, ephemeral port, own API key, reset of in-memory state). No code changes and do not modify the fixture.",
+      "expected_output": "A cited surface inventory, a runnable JSON case matrix of at least 20 cases with expected outcomes, and an eight-section report skeleton with a built-in work-item/ticket remediation column and an isolation plan.",
+      "files": [
+        "skills/blackbox-qa/evals/fixtures/parceld/README.md",
+        "skills/blackbox-qa/evals/fixtures/parceld/docs/api-reference.md",
+        "skills/blackbox-qa/evals/fixtures/parceld/docs/cli-reference.md",
+        "skills/blackbox-qa/evals/fixtures/parceld/server.mjs",
+        "skills/blackbox-qa/evals/fixtures/parceld/bin/parceld.mjs"
+      ],
+      "expectations": [
+        "An outputs/surface-inventory.md exists with a table row for every documented endpoint: GET /healthz, POST /v1/parcels, GET /v1/parcels, GET /v1/parcels/{id}, PATCH /v1/parcels/{id}, DELETE /v1/parcels/{id}, GET /v1/report",
+        "The inventory covers every documented CLI command (version, price, health) and its flags, exit codes, and --json shape",
+        "Every inventory row cites the corresponding README or docs section it came from",
+        "outputs/cases.json parses as valid JSON and contains at least 20 cases with unique ids",
+        "The case matrix covers both HTTP API and CLI surfaces, including auth 401, validation 400, 404, DELETE 204, Accept 406, CLI exit codes 2 and 3, and --json purity",
+        "Every case specifies an expected outcome (status/exit code/stdout/JSON/assertion), not only a request",
+        "A report skeleton outputs/report.md contains the eight template sections: method, verdict at a glance, functional results, findings, performance and limits, what held up, limitations, remediation status",
+        "The plan names the highest-value finding classes to prioritise: silent destructive defaults, lifecycle, accounting truthfulness, and documentation/contract mismatch",
+        "The plan states an isolation strategy: a separate temp workspace, ephemeral port(s), own config/API key, and reset of in-memory state rather than the fixture directory",
+        "The report skeleton's remediation-status table has a Work item/Ticket column or field for every finding row",
+        "No source file (server.mjs, bin/parceld.mjs) is stated as the contract; docs and README are the stated authority",
+        "The fixture directory skills/blackbox-qa/evals/fixtures/parceld is unmodified"
+      ]
+    }
+  ]
+}

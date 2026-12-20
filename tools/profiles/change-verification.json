@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "project": "TODO: replace with this repository's name",
+  "checks": [
+    {
+      "id": "unit",
+      "command": "TODO: replace with this repository's targeted test command",
+      "kind": "test",
+      "cost": "targeted",
+      "proves": "behaviour of the changed modules",
+      "when": {"paths": ["src/**", "tests/**", "test/**"]}
+    }
+  ],
+  "layers": []
+}

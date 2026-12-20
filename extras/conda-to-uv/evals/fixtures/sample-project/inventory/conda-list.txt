@@ -1,0 +1,8 @@
+# packages in environment at <conda-base>/envs/sample-metrics:
+#
+# Name                    Version                   Build  Channel
+pip                       25.0                      pyhd8ed1ab_0    conda-forge
+python                    3.14.6                    h1234567_0_cpython    conda-forge
+sample-metrics            0.2.0                     pypi_0    pypi
+setuptools                80.9.0                    pyhff2d567_0    conda-forge
+wheel                     0.45.1                    pyhd8ed1ab_0    conda-forge

@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "project": "example-notes",
+  "checks": [
+    {
+      "id": "unit",
+      "command": "npm run test:unit",
+      "kind": "test",
+      "cost": "targeted",
+      "proves": "behaviour of formatNote, tag normalization and config resolution",
+      "when": {
+        "paths": ["src/**", "tests/**"]
+      }
+    },
+    {
+      "id": "typecheck",
+      "command": "npm run typecheck",
+      "kind": "typecheck",
+      "cost": "targeted",
+      "proves": "all ESM sources pass Node's syntax check",
+      "when": {
+        "paths": ["src/**", "tests/**", "scripts/**"]
+      }
+    },
+    {
+      "id": "lint",
+      "command": "npm run lint",
+      "kind": "lint",
+      "cost": "targeted",
+      "proves": "sources and tests follow whitespace and newline rules",
+      "when": {
+        "paths": ["src/**", "tests/**"]
+      }
+    },
+    {
+      "id": "docs",
+      "command": "npm run verify:docs",
+      "kind": "docs",
+      "cost": "targeted",
+      "proves": "documentation links resolve",
+      "when": {
+        "paths": ["docs/**", "README.md", "AGENTS.md"]
+      }
+    },
+    {
+      "id": "contract",
+      "command": "npm run verify:contracts",
+      "kind": "contract",
+      "cost": "package",
+      "proves": "config defaults match docs/contract.md and exported helpers are documented in docs/usage.md",
+      "when": {
+        "paths": ["src/core/**", "docs/contract.md"],
+        "flags": ["contract", "config"]
+      }
+    },
+    {
+      "id": "verify-all",
+      "command": "npm run verify:all",
+      "kind": "aggregate",
+      "cost": "full",
+      "proves": "full chain including integration with the live notes sync service",
+      "when": {
+        "paths": ["src/core/**"],
+        "flags": ["shared-seam", "contract", "config", "full"]
+      }
+    }
+  ],
+  "layers": [
+    {
+      "name": "L1 targeted",
+      "when": "source, test or doc changed",
+      "check": "unit, typecheck, lint, docs"
+    },
+    {
+      "name": "L2 contract",
+      "when": "shared config contract or contract doc changed",
+      "check": "contract"
+    },
+    {
+      "name": "L3 aggregate",
+      "when": "shared seam/config contract or release surface",
+      "check": "verify-all"
+    }
+  ]
+}

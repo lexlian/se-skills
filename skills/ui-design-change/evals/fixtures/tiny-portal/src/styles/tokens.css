@@ -1,0 +1,17 @@
+:root {
+  --app-surface: #ffffff;
+  --app-text: #1b1f24;
+  --app-muted: #57606a;
+  --app-border: #d0d7de;
+  --app-badge-bg: #eaeef2;
+  --app-badge-text: #24292f;
+}
+
+[data-theme="dark"] {
+  --app-surface: #0d1117;
+  --app-text: #e6edf3;
+  --app-muted: #8b949e;
+  --app-border: #30363d;
+  --app-badge-bg: #21262d;
+  --app-badge-text: #c9d1d9;
+}

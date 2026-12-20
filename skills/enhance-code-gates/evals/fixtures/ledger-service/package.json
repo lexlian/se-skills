@@ -1,0 +1,9 @@
+{
+  "name": "ledger-service",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "node scripts/verify-literals.mjs",
+    "check:literals": "node scripts/verify-literals.mjs"
+  }
+}

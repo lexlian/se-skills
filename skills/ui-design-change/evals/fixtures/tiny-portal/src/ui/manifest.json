@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "screens": [
+    {
+      "id": "users",
+      "title": "Users",
+      "route": "/users",
+      "nav_group": "Directory",
+      "entity": "User",
+      "capability": "user:read",
+      "endpoint": "GET /api/users"
+    },
+    {
+      "id": "projects",
+      "title": "Projects",
+      "route": "/projects",
+      "nav_group": "Work",
+      "entity": "Project",
+      "capability": "project:read",
+      "endpoint": "GET /api/projects"
+    }
+  ]
+}

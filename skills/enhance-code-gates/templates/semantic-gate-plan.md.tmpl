@@ -1,0 +1,52 @@
+# Semantic gate plan — <NAME>
+
+Use this when the property cannot be proven from source shape. Copy into the review report; keep it concrete enough that someone can implement the check without another design meeting.
+
+## 1. The falsifiable property
+
+> If someone changed **<X>**, this check would fail with **<Y>**.
+
+Name both. If you cannot, the check is assertion-free coverage or a doc statement, not a gate.
+
+## 2. Why static analysis cannot carry it
+
+- What a source scan can see: <call shape, wiring, file presence>
+- What it cannot see: <runtime ordering, durability, provenance, visible state>
+- What static analysis *should* still cover as a complement: <structural preconditions, e.g. the guard is wired>
+
+## 3. Chosen mechanism (and rejected alternatives)
+
+**Chosen:** <mechanism from references/semantic-verification.md — type, conformance, handshake, startup probe, integration, crash/rotation, headless, generated-artifact compare>
+
+Why this is the cheapest rung that can actually fail: <one or two sentences>
+
+| Alternative | Why rejected |
+|---|---|
+| <lint/AST rule> | <same call shape for correct and incorrect behaviour; false confidence> |
+| <timing tolerance> | <drifts on a loaded runner; a buffering implementation can pass> |
+| <doc checklist> | <cannot enforce runtime behaviour> |
+
+## 4. Test design
+
+1. <arrange: real dependency / mock boundary / fixture>
+2. <act: the event that would expose the regression>
+3. <assert the negative property, not just a happy-path value>
+4. <reuse an existing assertion helper or corpus rather than inventing a new one>
+
+## 5. Proof that the check can fail
+
+- Fault flag: `<PREFIX>_BREAK_<PROPERTY>=<mode>`
+- Injected fault: <rewire to the pre-fix behaviour / stop the dependency / drop the record>
+- Expected result in fault mode: <which assertion goes red and with what message>
+- Assert the *expected failure* in the proof runner so a no-op gate cannot pass.
+
+## 6. Registration and docs
+
+- Aggregate check entries: <script names in the project's verify/check chain>
+- Test manifest / obligation register rows: <ids>
+- Environment requirements: <required flags, nightly vs per-PR>
+- Skip/quarantine register: <if any conditional skip, owner/reason/expiry>
+
+## 7. What stays behavioural
+
+<The cases this mechanism deliberately does not cover, and the test that owns each.>

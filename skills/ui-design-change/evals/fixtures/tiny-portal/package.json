@@ -1,0 +1,16 @@
+{
+  "name": "tiny-portal",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test:unit": "node --test",
+    "verify:model": "node scripts/verify-model.mjs",
+    "verify:style": "node scripts/verify-style.mjs",
+    "verify:a11y": "node scripts/verify-a11y.mjs",
+    "verify:mockup": "node scripts/verify-mockup.mjs",
+    "sync:mockup": "node scripts/sync-mockup.mjs",
+    "verify:docs": "node scripts/verify-docs.mjs",
+    "verify:all": "npm run verify:model && npm run test:unit && npm run verify:style && npm run verify:a11y && npm run verify:mockup && npm run verify:docs"
+  }
+}

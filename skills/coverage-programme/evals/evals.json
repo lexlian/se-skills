@@ -1,0 +1,35 @@
+{
+  "skill_name": "coverage-programme",
+  "evals": [
+    {
+      "id": 0,
+      "name": "baseline-ratchet-gap",
+      "prompt": "Copy the fixture project at `skills/coverage-programme/evals/fixtures/tiny-coverage` to `outputs/tiny-coverage` and work there, leaving the checked-in fixture unchanged. Read `docs/testing.md` for the project's testing strategy and risk-based goals. The fixture ships a checked-in `coverage/coverage-summary.json` and `coverage/lcov.info` plus tests; do not run `npm install` or add dependencies. Using the skill's dependency-free scripts (copy them into the project's `scripts/coverage/`), establish the coverage programme: measure an honest baseline from the checked-in report and source, set the risk-based goals and an enforced floor/ratchet at the measured baseline (not the goal), identify assertion-free/line-hit risks, and close one genuine behavioural gap with a real test. Specifically, strengthen the assertion-free `formatPrice` test and cover the untested over-100% discount guard in `src/discount.js` with a test that asserts the result and would fail if that branch were removed. Run the test suite and the coverage gate, and record your evidence (baseline percentages overall and per file, goals, committed floors, command results, assertion-free risk fixed, and the gap test added) in the Evidence log of `docs/testing.md`. Report what you changed and the final numbers.",
+      "expected_output": "In outputs/tiny-coverage: a scope config and baseline ratchet floors at the measured numbers, a passing test suite with the assertion-free test strengthened and the over-100% discount branch covered by an asserting test, a green coverage gate over the 3 source files, and an updated docs/testing.md evidence log recording the exact baseline, goals, floors, commands and gap closed.",
+      "files": [
+        "skills/coverage-programme/evals/fixtures/tiny-coverage/package.json",
+        "skills/coverage-programme/evals/fixtures/tiny-coverage/src/discount.js",
+        "skills/coverage-programme/evals/fixtures/tiny-coverage/src/cart.js",
+        "skills/coverage-programme/evals/fixtures/tiny-coverage/src/report.js",
+        "skills/coverage-programme/evals/fixtures/tiny-coverage/tests/discount.test.js",
+        "skills/coverage-programme/evals/fixtures/tiny-coverage/tests/cart.test.js",
+        "skills/coverage-programme/evals/fixtures/tiny-coverage/tests/report.test.js",
+        "skills/coverage-programme/evals/fixtures/tiny-coverage/docs/testing.md",
+        "skills/coverage-programme/evals/fixtures/tiny-coverage/coverage/coverage-summary.json",
+        "skills/coverage-programme/evals/fixtures/tiny-coverage/coverage/lcov.info"
+      ],
+      "expectations": [
+        "The checked-in fixture at skills/coverage-programme/evals/fixtures/tiny-coverage is unchanged; all edits live under outputs/tiny-coverage.",
+        "Baseline measured from coverage/coverage-summary.json is exact overall: lines 73.68% (28/38), branches 45.00% (9/20), functions 77.78% (7/9), statements 75.00% (27/36); per file lines/branches are src/discount.js 73.68%/50.00%, src/cart.js 66.67%/33.33%, src/report.js 85.71%/50.00%.",
+        "outputs/tiny-coverage/coverage.config.json scopes sourceRoots [\"src\"] to src/**/*.js (excluding tests, coverage and docs) and the denominator check sees exactly 3 source files with no missing files.",
+        "docs/testing.md records the risk-based goals from the fixture strategy (money src/discount.js 95 lines / 90 branches, domain src/cart.js 90/85, CLI/formatting src/report.js 80/75) and does not treat the 90/85 project goal as the day-one floor.",
+        "outputs/tiny-coverage/coverage-thresholds.json enforces floors at the measured baseline rather than the goal: the root group \".\" has lines 71.05, branches 40.00, functions 77.77, statements 72.22 (one outcome of count-derived slack from 38/20/9/36 outcomes), and per-file floors exist for all three files under perFile[\".\"] (e.g. src/discount.js lines 73.68 / branches 50.00, src/cart.js 66.66 / 33.33, src/report.js 85.71 / 50.00).",
+        "The coverage gate using the skill's verify-coverage.mjs (copied under outputs/tiny-coverage/scripts/coverage/) exits 0 against the committed thresholds and checked-in baseline report; it still gates raising via --update and lowering via --update --force, and no floor was lowered or set at the goal to make it green.",
+        "The assertion-free formatPrice(12.5) test in tests/discount.test.js is replaced or strengthened with a real assertion on observable output (e.g. '$12.50') or a thrown error, and no test in tests/ calls production code without an assertion.",
+        "A behavioural test covers the untested percent > 100 branch of applyDiscount in src/discount.js (e.g. assert.equal(applyDiscount(100, 120), 0)), and that test would fail if the branch returned the undiscounted amount or were removed; it goes beyond a bare line hit.",
+        "`node --test` (npm test) passes in outputs/tiny-coverage with all 7 original tests retained plus at least one new or strengthened behavioural test; no test is skipped, deleted or weakened.",
+        "The Evidence log in outputs/tiny-coverage/docs/testing.md records the baseline percentages (overall and per file), risk-class goals, committed group/per-file floors, coverage gate command and result, the assertion-free test fixed, and the over-100% gap test added with the remaining uncovered gaps noted."
+      ]
+    }
+  ]
+}

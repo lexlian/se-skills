@@ -1,0 +1,4 @@
+-e git+https://git.example.invalid/sample-metrics.git#egg=sample-metrics
+pip==25.0
+setuptools==80.9.0
+wheel==0.45.1

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Tiny portal reference mock-up</title>
+    <style data-managed="tokens">
+      /* managed:tokens:start */
+:root {
+  --app-surface: #ffffff;
+  --app-text: #1b1f24;
+  --app-muted: #57606a;
+  --app-border: #d0d7de;
+  --app-badge-bg: #eaeef2;
+  --app-badge-text: #24292f;
+}
+
+[data-theme="dark"] {
+  --app-surface: #0d1117;
+  --app-text: #e6edf3;
+  --app-muted: #8b949e;
+  --app-border: #30363d;
+  --app-badge-bg: #21262d;
+  --app-badge-text: #c9d1d9;
+}
+/* managed:tokens:end */
+    </style>
+    <style>
+      body {
+        margin: 0;
+        padding: 24px;
+        background: var(--app-surface);
+        color: var(--app-text);
+        font-family: system-ui, sans-serif;
+      }
+
+      .app-table {
+        border-collapse: collapse;
+        width: 100%;
+        margin-bottom: 32px;
+      }
+
+      .app-table th,
+      .app-table td {
+        border: 1px solid var(--app-border);
+        padding: 8px 12px;
+        text-align: left;
+      }
+
+      .app-badge {
+        background: var(--app-badge-bg);
+        color: var(--app-badge-text);
+        border-radius: 999px;
+        padding: 2px 8px;
+      }
+
+      .app-missing {
+        color: var(--app-muted);
+        font-style: italic;
+      }
+
+      .app-nav {
+        display: flex;
+        gap: 24px;
+        margin-bottom: 24px;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- managed:screens:start -->
+<nav class="app-nav" aria-label="Primary">
+    <section data-nav-group="Directory">
+      <h2>Directory</h2>
+      <a href="/users" data-screen="users">Users</a>
+    </section>
+    <section data-nav-group="Work">
+      <h2>Work</h2>
+      <a href="/projects" data-screen="projects">Projects</a>
+    </section>
+  </nav>
+<!-- managed:screens:end -->
+    <main>
+      <h1>Users</h1>
+      <table class="app-table">
+        <thead>
+          <tr>
+            <th scope="col">Name</th>
+            <th scope="col">Email</th>
+            <th scope="col">Role</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Ada Lovelace</td>
+            <td>ada@example.test</td>
+            <td>admin</td>
+          </tr>
+          <tr>
+            <td>Grace Hopper</td>
+            <td>grace@example.test</td>
+            <td>member</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h1>Projects</h1>
+      <table class="app-table">
+        <thead>
+          <tr>
+            <th scope="col">Name</th>
+            <th scope="col">Status</th>
+            <th scope="col">Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Apollo</td>
+            <td><span class="app-badge">Active</span></td>
+            <td>Rollout plan</td>
+          </tr>
+          <tr>
+            <td>Borealis</td>
+            <td><span class="app-badge">Archived</span></td>
+            <td><span class="app-missing">No description</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </main>
+  </body>
+</html>

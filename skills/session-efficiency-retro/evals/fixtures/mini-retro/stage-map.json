@@ -1,0 +1,23 @@
+{
+  "by_id": {},
+  "by_title": {},
+  "rules": [
+    {
+      "title_prefix": "Feature - ",
+      "stage": "Feature work"
+    },
+    {
+      "title_prefix": "Refactor - ",
+      "stage": "Refactoring"
+    },
+    {
+      "title_prefix": "Docs - ",
+      "stage": "Documentation"
+    },
+    {
+      "title_prefix": "Release - ",
+      "stage": "Release / infra / tooling"
+    }
+  ],
+  "default": "Uncategorized"
+}

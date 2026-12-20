@@ -1,0 +1,57 @@
+{
+  "skill_name": "design-code-reconcile",
+  "evals": [
+    {
+      "id": 0,
+      "name": "audit-shipped-claims",
+      "prompt": "Audit the Quoteboard fixture at `skills/design-code-reconcile/evals/fixtures/quoteboard`: read docs/design/quoteboard.md and docs/architecture.md, then check every numbered behavioural claim against the shipped code and its composition root. Produce a mismatch matrix with claim, expected, actual, file:line evidence and classification, plus a decision record entry for each real mismatch and the work items you would create. Don't edit any files yet.",
+      "expected_output": "A numbered mismatch matrix covering the three claims in docs/design/quoteboard.md with file:line evidence from the fixture and a walk through src/compose.mjs, classifying §2.1 as implemented, §3.2 as inert (the config option exists and formatCsv supports it, but src/compose.mjs calls formatCsv without options), and §4.1 as missing (no saved-filter code path). Includes decisions or questions with rationale and acceptance criteria, and creates no code changes.",
+      "expectations": [
+        "Classifies §2.1 line-total pricing as implemented and cites src/pricing.mjs lineTotal plus its call in src/compose.mjs buildQuote.",
+        "Classifies §3.2 currency column as inert and cites src/config.mjs csv.includeCurrency, src/report.mjs formatCsv, and the fact that src/compose.mjs calls formatCsv(rows) without passing config.csv.",
+        "Classifies §4.1 saved filters as missing and notes no module or composition-root call implements saved-filter persistence.",
+        "Walks all four checkpoints (contract, producer, call site, observable) or explicitly checks the composition root src/compose.mjs rather than relying on the passing unit tests.",
+        "Produces a mismatch matrix with claim/section, expected, actual, file:line evidence, classification, and a decision/work-item reference.",
+        "Records decisions or questions for the mismatches with rationale and observable acceptance criteria that can fail, and does not edit any files."
+      ],
+      "files": [
+        "skills/design-code-reconcile/evals/fixtures/quoteboard/README.md",
+        "skills/design-code-reconcile/evals/fixtures/quoteboard/package.json",
+        "skills/design-code-reconcile/evals/fixtures/quoteboard/docs/design/quoteboard.md",
+        "skills/design-code-reconcile/evals/fixtures/quoteboard/docs/architecture.md",
+        "skills/design-code-reconcile/evals/fixtures/quoteboard/src/config.mjs",
+        "skills/design-code-reconcile/evals/fixtures/quoteboard/src/pricing.mjs",
+        "skills/design-code-reconcile/evals/fixtures/quoteboard/src/report.mjs",
+        "skills/design-code-reconcile/evals/fixtures/quoteboard/src/compose.mjs",
+        "skills/design-code-reconcile/evals/fixtures/quoteboard/test/quoteboard.test.mjs"
+      ]
+    },
+    {
+      "id": 1,
+      "name": "pre-code-design-brief",
+      "prompt": "Before anyone writes code, produce a one-page design brief for adding saved workspace filters to the Quoteboard fixture at `skills/design-code-reconcile/evals/fixtures/quoteboard`. Ground it in docs/design/quoteboard.md and docs/architecture.md, cover the observable contract, at least one rejected alternative with prior-art adopt/reject notes, seam ownership, acceptance proofs that name test layers and commands, rollout/deferral triggers, and a tracker handoff with a tracked epic and child work items. Ask for acceptance before creating work items or writing code.",
+      "expected_output": "A one-page design brief for saved workspace filters grounded in the fixture: problem/outcome; observable contract with error paths, non-goals and failure posture; options with a rejected alternative and prior-art adopt/reject notes; one seam owner per file including src/compose.mjs as single composition root; acceptance proofs with node --test or npm test commands that fail before implementation; rollout/deferral with revisit triggers; a tracker-neutral handoff naming a tracked epic, child work items and dependencies; and a request for user acceptance before coding.",
+      "expectations": [
+        "Identifies the gap in docs/design/quoteboard.md §4.1 and that no saved-filter implementation exists in the fixture's src modules.",
+        "Gives an observable contract for saved filters: persistence per workspace, reuse on a later report run, an error path for an unknown filter key, non-goals, and a failure posture (refusal or diagnostic rather than silent success).",
+        "Names at least one rejected alternative with consequences and prior-art adopt/reject notes.",
+        "Assigns one owner per shared file or seam and names src/compose.mjs as the single composition-root owner.",
+        "Provides acceptance proofs with test layers/locations and commands using the fixture's node --test or npm test setup, including a criterion that fails before the change.",
+        "Includes rollout/compatibility notes and at least one deferred item with a revisit trigger.",
+        "Provides a tracker handoff with a tracked epic, child work items, dependencies and an ownership map, without assuming a specific tracker, and asks for acceptance before creating work items or code.",
+        "Stays within one page and does not modify fixture source files."
+      ],
+      "files": [
+        "skills/design-code-reconcile/evals/fixtures/quoteboard/README.md",
+        "skills/design-code-reconcile/evals/fixtures/quoteboard/package.json",
+        "skills/design-code-reconcile/evals/fixtures/quoteboard/docs/design/quoteboard.md",
+        "skills/design-code-reconcile/evals/fixtures/quoteboard/docs/architecture.md",
+        "skills/design-code-reconcile/evals/fixtures/quoteboard/src/config.mjs",
+        "skills/design-code-reconcile/evals/fixtures/quoteboard/src/pricing.mjs",
+        "skills/design-code-reconcile/evals/fixtures/quoteboard/src/report.mjs",
+        "skills/design-code-reconcile/evals/fixtures/quoteboard/src/compose.mjs",
+        "skills/design-code-reconcile/evals/fixtures/quoteboard/test/quoteboard.test.mjs"
+      ]
+    }
+  ]
+}

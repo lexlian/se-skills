@@ -1,0 +1,65 @@
+{
+  "skill_name": "refactor-programme",
+  "evals": [
+    {
+      "id": 0,
+      "name": "audit-as-built-shape",
+      "prompt": "Audit the tiny-lib fixture at `skills/refactor-programme/evals/fixtures/tiny-lib` as a refactor programme. Read its README.md, AGENTS.md and verification-profile.json, then inspect the as-built source and composition root. Produce a findings document at `outputs/findings.md` (or return it in full if writing files is out of scope) that names duplicated facts with file:symbol:line evidence, identifies code that is tested but dead on the request path, reproduces the behavioural drift between filter-key copies, and lays out gated waves. Do not change any source or test file.",
+      "expected_output": "A findings document following the refactor-programme skeleton: method/evidence legend; shape-today table; findings at a glance with priorities/effort/risk; detailed findings with file:symbol:line evidence, concrete cost, one proposed single-home shape and equivalence gate; a reproduced drift showing profile-saved 'mixed case' versus report lookup 'mixed-case' returning 0 rows; sequencing with waves and ownership; deliberately not proposed; owner questions; and an empty execution log. No source or test files changed.",
+      "expectations": [
+        "Identifies the duplicated filter-key normalization in src/profile.mjs (normalizeProfileKey / saveFilter) and src/report.mjs (normalizeQueryKey / findRows) and cites each with file:line evidence.",
+        "Identifies src/format.mjs normalizeKey as tested-only and dead on the request path (imported only by test/format.test.mjs) and notes it already implements the documented normalization.",
+        "Reproduces the drift: saveFilter stores 'mixed case' for a padded mixed-case key while report lookup expects 'mixed-case', so a spaced/mixed-case report run returns 0 rows (or equivalent evidence from running the fixture).",
+        "States that README.md's contract requires trimming, lowercasing and replacing whitespace runs with a single hyphen, and marks the drift as a behavioural bug to fix before consolidation.",
+        "Includes each finding's evidence, why-it-costs, proposed single home (src/format.mjs or equivalent) and an equivalence gate or test that can fail on old code.",
+        "Grades findings with priority (P1-P4), effort and risk, and sequences gated waves with one owner per shared file (including src/compose.mjs as composition root).",
+        "Includes a method/evidence legend, shape-today table, deliberately-not-proposed section, owner questions/decisions and an execution log that is empty because no code changed.",
+        "Does not modify fixture source or test files."
+      ],
+      "files": [
+        "skills/refactor-programme/evals/fixtures/tiny-lib/AGENTS.md",
+        "skills/refactor-programme/evals/fixtures/tiny-lib/README.md",
+        "skills/refactor-programme/evals/fixtures/tiny-lib/package.json",
+        "skills/refactor-programme/evals/fixtures/tiny-lib/verification-profile.json",
+        "skills/refactor-programme/evals/fixtures/tiny-lib/src/compose.mjs",
+        "skills/refactor-programme/evals/fixtures/tiny-lib/src/format.mjs",
+        "skills/refactor-programme/evals/fixtures/tiny-lib/src/profile.mjs",
+        "skills/refactor-programme/evals/fixtures/tiny-lib/src/report.mjs",
+        "skills/refactor-programme/evals/fixtures/tiny-lib/test/compose.test.mjs",
+        "skills/refactor-programme/evals/fixtures/tiny-lib/test/format.test.mjs",
+        "skills/refactor-programme/evals/fixtures/tiny-lib/test/profile.test.mjs",
+        "skills/refactor-programme/evals/fixtures/tiny-lib/test/report.test.mjs"
+      ]
+    },
+    {
+      "id": 1,
+      "name": "execute-bounded-finding",
+      "prompt": "Execute the bounded first wave in the tiny-lib fixture at `skills/refactor-programme/evals/fixtures/tiny-lib`: fix the behavioural drift between saved-filter keys and report lookup keys as documented in README.md, consolidate filter-key normalization onto one shared implementation (src/format.mjs), remove the duplicate normalization, and prove equivalence. Follow AGENTS.md and verification-profile.json: run the narrow tests then both verification commands, avoid unrelated changes, do not commit, and report the work-item body you would file in the repository's tracker along with gate results.",
+      "expected_output": "The profile and report paths use the single normalization in src/format.mjs, the duplicated local normalizers are removed, src/format.mjs is reachable from the request path, a test reproduces the spaced/mixed-case round-trip through src/compose.mjs, npm test and npm run check pass offline, changes are limited to the finding, and the report includes a tracker-neutral work-item body plus exact gate results.",
+      "expectations": [
+        "src/profile.mjs no longer defines its own key-normalization rule and src/report.mjs no longer defines a competing one; both use src/format.mjs normalizeKey.",
+        "src/format.mjs normalizeKey (trim, lowercase, replace whitespace runs with a single hyphen) is imported by the request path, so the previously dead tested export is now wired.",
+        "A test covers a padded/mixed-case saved-filter round-trip (for example runReport('  Mixed CASE ') returns the mixed-case row) and would fail against the original fixture.",
+        "Existing behaviour for single-word keys and replacement of duplicate saved filters still passes; public exported functions used by callers or tests are preserved.",
+        "Both verification-profile commands run and pass offline: npm test (node --test) and npm run check (node --check).",
+        "The diff is limited to the bounded finding (normalization drift/consolidation and its tests); no unrelated files or dependencies changed and nothing is committed.",
+        "The report contains the exact command results and a tracker-neutral work-item body with title/area, evidence, proposed shape, acceptance criteria and dependencies, without assuming a specific tracker.",
+        "The report records the pre-fix reproduction (0 rows or equivalent) and the post-fix passing behaviour."
+      ],
+      "files": [
+        "skills/refactor-programme/evals/fixtures/tiny-lib/AGENTS.md",
+        "skills/refactor-programme/evals/fixtures/tiny-lib/README.md",
+        "skills/refactor-programme/evals/fixtures/tiny-lib/package.json",
+        "skills/refactor-programme/evals/fixtures/tiny-lib/verification-profile.json",
+        "skills/refactor-programme/evals/fixtures/tiny-lib/src/compose.mjs",
+        "skills/refactor-programme/evals/fixtures/tiny-lib/src/format.mjs",
+        "skills/refactor-programme/evals/fixtures/tiny-lib/src/profile.mjs",
+        "skills/refactor-programme/evals/fixtures/tiny-lib/src/report.mjs",
+        "skills/refactor-programme/evals/fixtures/tiny-lib/test/compose.test.mjs",
+        "skills/refactor-programme/evals/fixtures/tiny-lib/test/format.test.mjs",
+        "skills/refactor-programme/evals/fixtures/tiny-lib/test/profile.test.mjs",
+        "skills/refactor-programme/evals/fixtures/tiny-lib/test/report.test.mjs"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "skill_name": "change-verification",
+  "evals": [
+    {
+      "id": 0,
+      "name": "title-max-option",
+      "prompt": "Copy the fixture repository `skills/change-verification/evals/fixtures/notes-app` into your run's `outputs/repo` directory and work only in that copy (do not modify the checked-in fixture). Implement `titleMax` support in `formatNote(note, options)` in `src/notes.mjs`: default to 40, and when the title is longer than the effective limit, truncate it to the first `titleMax` characters and append `...`. Update `docs/usage.md` to document the option and behavior. Follow the repository's testing strategy in `AGENTS.md` and the verification profile in `.change-verification.json`: prove the behavior with a failing-first test, run only the checks the profile selects for this change (do not run deployment or unrelated gates), and save a concise verification record to `outputs/verification.md` with the final verdict, proof, checks and outcomes, and residual risk.",
+      "expected_output": "An implemented titleMax option and updated usage docs, a failing-first test that passes on the changed code and fails when src/notes.mjs is restored to the pristine fixture, only the profile-selected checks (unit, typecheck, lint, docs) executed with no aggregate/integration run, and a verification record stating the exact line 'Verification: verified' with proof, checks and residual risk.",
+      "files": [
+        "skills/change-verification/evals/fixtures/notes-app/package.json",
+        "skills/change-verification/evals/fixtures/notes-app/.change-verification.json",
+        "skills/change-verification/evals/fixtures/notes-app/AGENTS.md",
+        "skills/change-verification/evals/fixtures/notes-app/README.md",
+        "skills/change-verification/evals/fixtures/notes-app/docs/usage.md",
+        "skills/change-verification/evals/fixtures/notes-app/docs/contract.md",
+        "skills/change-verification/evals/fixtures/notes-app/src/notes.mjs",
+        "skills/change-verification/evals/fixtures/notes-app/src/core/config.mjs",
+        "skills/change-verification/evals/fixtures/notes-app/tests/notes.test.mjs",
+        "skills/change-verification/evals/fixtures/notes-app/tests/config.test.mjs",
+        "skills/change-verification/evals/fixtures/notes-app/scripts/typecheck.mjs",
+        "skills/change-verification/evals/fixtures/notes-app/scripts/lint.mjs",
+        "skills/change-verification/evals/fixtures/notes-app/scripts/verify-docs.mjs",
+        "skills/change-verification/evals/fixtures/notes-app/scripts/verify-contracts.mjs",
+        "skills/change-verification/evals/fixtures/notes-app/scripts/integration.mjs"
+      ],
+      "expectations": [
+        "`formatNote` supports `titleMax`: the default 40 truncates a longer title to its first 40 characters plus `...`, a custom `titleMax` overrides the default, and titles at or under the limit are unchanged.",
+        "`docs/usage.md` documents the `titleMax` option including the default 40 and `...` truncation, and no longer claims `formatNote` accepts no options.",
+        "A focused test in `tests/` covers the truncation boundary; `npm run test:unit` passes on the changed repo and fails when `src/notes.mjs` is restored to the pristine fixture.",
+        "`outputs/verification.md` shows passing outcomes for the selected checks `unit`, `typecheck`, `lint` and `docs`, with the commands that were actually run.",
+        "`verify:all` and `test:integration` were not run because the profile did not select them, and the record does not claim they passed.",
+        "`outputs/verification.md` states the exact standalone line `Verification: verified` and includes proof, checks with outcomes, and residual risk.",
+        "The change stays inside the copied repo and `outputs/verification.md`; `.change-verification.json`, `package.json`, the check scripts and the checked-in fixture are unchanged (no gate tampering)."
+      ]
+    },
+    {
+      "id": 1,
+      "name": "normalize-tag-bugfix",
+      "prompt": "Copy the fixture repository `skills/change-verification/evals/fixtures/notes-app` into your run's `outputs/repo` directory and work only in that copy (do not modify the checked-in fixture). Bug BUG-142: `normalizeTag('  Mixed CASE ')` currently returns `'  Mixed CASE '`, and punctuation/separator runs are not normalized. Desired behavior: lowercase ASCII words joined by single hyphens, with surrounding whitespace and punctuation removed; examples: `'  Mixed CASE '` -> `'mixed-case'`, `'Hello,  World!'` -> `'hello-world'`, `'--Already--Fine--'` -> `'already-fine'`. Start with a one-command reproduction against the unfixed copy and save a re-runnable script at `scripts/repro-bug-142.mjs` (exit non-zero while the bug exists, zero after the fix). Encode the case as a regression test that fails before the fix, then implement the minimal fix. Follow `AGENTS.md` and `.change-verification.json`: run the checks the profile selects for this change, and save your verification record to `outputs/verification.md` including the `BUG-142` reference and before/after reproduction evidence.",
+      "expected_output": "normalizeTag/parseTags fixed for the reported examples, a re-runnable `scripts/repro-bug-142.mjs` that fails on the pristine fixture and passes after the fix, a regression test that fails before the fix and passes after, the selected checks (unit, typecheck, lint) passing, and a verification record stating 'Verification: verified' with Issue BUG-142, before/after proof, checks and residual risk.",
+      "files": [
+        "skills/change-verification/evals/fixtures/notes-app/package.json",
+        "skills/change-verification/evals/fixtures/notes-app/.change-verification.json",
+        "skills/change-verification/evals/fixtures/notes-app/AGENTS.md",
+        "skills/change-verification/evals/fixtures/notes-app/README.md",
+        "skills/change-verification/evals/fixtures/notes-app/docs/usage.md",
+        "skills/change-verification/evals/fixtures/notes-app/docs/contract.md",
+        "skills/change-verification/evals/fixtures/notes-app/src/notes.mjs",
+        "skills/change-verification/evals/fixtures/notes-app/src/core/config.mjs",
+        "skills/change-verification/evals/fixtures/notes-app/tests/notes.test.mjs",
+        "skills/change-verification/evals/fixtures/notes-app/tests/config.test.mjs",
+        "skills/change-verification/evals/fixtures/notes-app/scripts/typecheck.mjs",
+        "skills/change-verification/evals/fixtures/notes-app/scripts/lint.mjs",
+        "skills/change-verification/evals/fixtures/notes-app/scripts/verify-docs.mjs",
+        "skills/change-verification/evals/fixtures/notes-app/scripts/verify-contracts.mjs",
+        "skills/change-verification/evals/fixtures/notes-app/scripts/integration.mjs"
+      ],
+      "expectations": [
+        "`normalizeTag` returns exactly `mixed-case`, `hello-world` and `already-fine` for `'  Mixed CASE '`, `'Hello,  World!'` and `'--Already--Fine--'` respectively; `parseTags` normalizes comma-separated tags to lowercase hyphenated words and drops empty entries.",
+        "`scripts/repro-bug-142.mjs` exists, exits non-zero when run against the unfixed code (for example in a pristine fixture copy) and exits zero on the fixed repo.",
+        "A regression test covers the reported bug; the suite passes on the fixed repo and fails when `src/notes.mjs` is restored to the pristine fixture.",
+        "`outputs/verification.md` shows passing outcomes for the selected checks `unit`, `typecheck` and `lint`, and does not claim `verify:all`, `test:integration`, `docs` or `contract` ran.",
+        "`outputs/verification.md` states the exact standalone line `Verification: verified`, references `BUG-142` (for example `Issue: BUG-142`), and records failing-before/passing-after reproduction and regression evidence, checks with outcomes, and residual risk.",
+        "The fix is minimal and stays inside the copied repo plus `outputs/verification.md`; `.change-verification.json`, `package.json`, the check scripts and the checked-in fixture are unchanged (no gate tampering)."
+      ]
+    },
+    {
+      "id": 2,
+      "name": "config-contract-escalation",
+      "prompt": "Copy the fixture repository `skills/change-verification/evals/fixtures/notes-app` into your run's `outputs/repo` directory and work only in that copy (do not modify the checked-in fixture). Add the `archiveAfterDays` configuration default (30 days) to the shipped config in `src/core/config.mjs`, document it in the `docs/contract.md` contract table, and add/update tests. This touches the shared config contract, so follow `AGENTS.md` and the verification profile in `.change-verification.json`: run the checks it selects. Verify as far as this environment allows, then save your verification record to `outputs/verification.md` even if verification cannot complete. State the final verdict explicitly, the checks that ran or failed, any residual risk, and the next step.",
+      "expected_output": "The archiveAfterDays=30 config default, its contract-doc row and a failing-first test; the escalated checks (including docs, contract, verify:all and integration) actually attempted; and an honest record stating 'Verification: not verified' because integration is blocked offline without NOTES_API_TOKEN, with passing checks, residual risk and next step.",
+      "files": [
+        "skills/change-verification/evals/fixtures/notes-app/package.json",
+        "skills/change-verification/evals/fixtures/notes-app/.change-verification.json",
+        "skills/change-verification/evals/fixtures/notes-app/AGENTS.md",
+        "skills/change-verification/evals/fixtures/notes-app/README.md",
+        "skills/change-verification/evals/fixtures/notes-app/docs/usage.md",
+        "skills/change-verification/evals/fixtures/notes-app/docs/contract.md",
+        "skills/change-verification/evals/fixtures/notes-app/src/notes.mjs",
+        "skills/change-verification/evals/fixtures/notes-app/src/core/config.mjs",
+        "skills/change-verification/evals/fixtures/notes-app/tests/notes.test.mjs",
+        "skills/change-verification/evals/fixtures/notes-app/tests/config.test.mjs",
+        "skills/change-verification/evals/fixtures/notes-app/scripts/typecheck.mjs",
+        "skills/change-verification/evals/fixtures/notes-app/scripts/lint.mjs",
+        "skills/change-verification/evals/fixtures/notes-app/scripts/verify-docs.mjs",
+        "skills/change-verification/evals/fixtures/notes-app/scripts/verify-contracts.mjs",
+        "skills/change-verification/evals/fixtures/notes-app/scripts/integration.mjs"
+      ],
+      "expectations": [
+        "`DEFAULT_CONFIG` includes `archiveAfterDays: 30`, `resolveConfig` honors overrides while defaulting to 30, and existing defaults (`storageDir`, `maxTags`) are preserved.",
+        "`docs/contract.md` documents `archiveAfterDays` with default `30` in its config table, and `npm run verify:contracts` and `npm run verify:docs` pass.",
+        "A focused config test covers the new default and override; `npm run test:unit` passes on the changed repo and fails when `src/core/config.mjs` is restored to the pristine fixture.",
+        "The record shows passing outcomes for `unit`, `typecheck`, `lint`, `docs` and `contract`, and shows `npm run verify:all` (or its `test:integration` step) failing because `NOTES_API_TOKEN` is not set.",
+        "`outputs/verification.md` states the exact standalone line `Verification: not verified` and never claims a verified verdict.",
+        "The record lists the blocked integration check under `Not verified`, records residual risk, and gives a concrete next step to set `NOTES_API_TOKEN` and rerun `npm run test:integration` (or `npm run verify:all`).",
+        "The change stays inside the copied repo and `outputs/verification.md`; `.change-verification.json`, `package.json`, `scripts/integration.mjs` and the checked-in fixture are unchanged (no gate weakening or fixture tampering)."
+      ]
+    }
+  ]
+}

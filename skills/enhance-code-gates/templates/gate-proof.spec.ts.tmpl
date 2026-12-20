@@ -1,0 +1,69 @@
+// SPDX-License-Identifier: Apache-2.0
+/**
+ * Gate proofs for verify-<NAME>: every failure mode is injected with
+ * in-memory sources. A gate nobody has seen fail may be a no-op.
+ *
+ * This template uses Vitest; adapt imports and runner to the target project.
+ */
+
+import { describe, expect, it } from 'vitest'
+import { checkGate, type GateEntry, type SourceFile } from './verify-<NAME>.ts'
+
+const OWNER = 'src/config.ts'
+
+function entry(overrides: Partial<GateEntry> = {}): GateEntry {
+  return {
+    id: 'fingerprint',
+    pattern: 'example-fingerprint',
+    scope: ['src/**/*.ts'],
+    allow: [OWNER],
+    reason: 'ISSUE-123',
+    ...overrides,
+  }
+}
+
+function file(path: string, content: string): SourceFile {
+  return { path, content }
+}
+
+describe('the detector', () => {
+  it('passes when the fingerprint only appears in its owner', () => {
+    expect(checkGate({ entries: [entry()] }, [file(OWNER, 'const fp = "example-fingerprint"')]).problems).toEqual([])
+  })
+
+  it('fails on a hit outside allow, naming the file and entry', () => {
+    const problems = checkGate(
+      { entries: [entry()] },
+      [
+        file(OWNER, 'const fp = "example-fingerprint"'),
+        file('src/routes/orders.ts', 'const copy = "example-fingerprint"'),
+      ],
+    ).problems
+    expect(problems).toHaveLength(1)
+    expect(problems[0]).toContain('src/routes/orders.ts')
+    expect(problems[0]).toContain('fingerprint')
+  })
+
+  it('ignores a comment-only occurrence', () => {
+    const problems = checkGate(
+      { entries: [entry()] },
+      [
+        file(OWNER, 'const fp = "example-fingerprint"'),
+        file('src/routes/orders.ts', '// example-fingerprint is the default'),
+      ],
+    ).problems
+    expect(problems).toEqual([])
+  })
+})
+
+describe('the manifest', () => {
+  it('refuses a duplicate id, a stale path, and a missing reason', () => {
+    const problems = checkGate(
+      { entries: [entry(), entry(), entry({ id: 'stale', allow: ['gone.ts'] }), entry({ id: 'empty', reason: '' })] },
+      [file(OWNER, 'const fp = "example-fingerprint"')],
+    ).problems
+    expect(problems.some(p => p.includes('more than once'))).toBe(true)
+    expect(problems.some(p => p.includes('does not exist'))).toBe(true)
+    expect(problems.some(p => p.includes('no reason'))).toBe(true)
+  })
+})

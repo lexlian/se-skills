@@ -1,0 +1,7 @@
+env name: sample-metrics
+env path: <conda-base>/envs/sample-metrics
+python: Python 3.14.6
+size: 312M
+pip packages: 3 (pip, setuptools, wheel)
+editable installs: -e git+https://git.example.invalid/sample-metrics.git#egg=sample-metrics
+external references: none found in shell rc files, CI config, launchd/systemd units or sibling repositories

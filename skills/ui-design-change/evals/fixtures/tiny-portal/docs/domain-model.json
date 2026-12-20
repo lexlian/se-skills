@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "entities": {
+    "User": {
+      "owner": "identity",
+      "capability": "user:read",
+      "fields": {
+        "id": "string",
+        "name": "string",
+        "email": "string",
+        "role": "enum:admin|member",
+        "lastActiveAt": "string|null"
+      }
+    },
+    "Project": {
+      "owner": "delivery",
+      "capability": "project:read",
+      "fields": {
+        "id": "string",
+        "name": "string",
+        "status": "enum:active|archived",
+        "description": "string|null"
+      }
+    }
+  },
+  "capabilities": ["user:read", "project:read"]
+}

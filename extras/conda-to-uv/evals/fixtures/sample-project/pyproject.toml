@@ -1,0 +1,7 @@
+[project]
+name = "sample-metrics"
+version = "0.2.0"
+description = "Small deterministic metrics helpers used by the conda-to-uv migration fixture"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []

@@ -1,0 +1,7 @@
+{
+  "commands": {
+    "unit": "npm test",
+    "syntax": "npm run check"
+  },
+  "notes": "Both commands run offline; no build step beyond node --check."
+}

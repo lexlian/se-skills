@@ -1,0 +1,15 @@
+{
+  "name": "notes-app",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test:unit": "node --test",
+    "typecheck": "node scripts/typecheck.mjs",
+    "lint": "node scripts/lint.mjs",
+    "verify:docs": "node scripts/verify-docs.mjs",
+    "verify:contracts": "node scripts/verify-contracts.mjs",
+    "test:integration": "node scripts/integration.mjs",
+    "verify:all": "npm run typecheck && npm run lint && npm run test:unit && npm run verify:docs && npm run verify:contracts && npm run test:integration"
+  }
+}

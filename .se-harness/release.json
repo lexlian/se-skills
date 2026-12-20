@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "name": "se-skills",
+  "categories": {
+    "version": {
+      "checks": [
+        {
+          "id": "version-consistency",
+          "command": "python3 tools/se_harness.py validate",
+          "description": "skill frontmatter versions, CHANGELOG entry and repository metadata are consistent"
+        }
+      ]
+    },
+    "scope": {
+      "evidence": [
+        "release scope list reviewed by the owner; deferred items recorded with triggers"
+      ]
+    },
+    "build": {
+      "checks": [
+        {
+          "id": "package-tree",
+          "command": "python3 tools/se_harness.py validate",
+          "description": "repo structure, docs, profiles and skill files parse and package cleanly"
+        }
+      ]
+    },
+    "verify": {
+      "checks": [
+        {
+          "id": "harness-check",
+          "command": "python3 tools/se_harness.py check",
+          "description": "validate + selftests + script syntax + unit tests"
+        }
+      ]
+    },
+    "security": {
+      "evidence": [
+        "portability scan via se_harness.py validate reports no private paths/names; no credentials or secrets in tracked files"
+      ]
+    },
+    "docs": {
+      "checks": [
+        {
+          "id": "docs-and-links",
+          "command": "python3 tools/se_harness.py validate",
+          "description": "required docs exist and skill Markdown links resolve"
+        }
+      ],
+      "evidence": ["CHANGELOG.md updated and release notes match the shipped state"]
+    },
+    "smoke": {
+      "checks": [
+        {
+          "id": "init-doctor-smoke",
+          "command": "python3 tools/se_harness.py check",
+          "description": "init/doctor smoke tests install and diagnose a fresh temp repository"
+        }
+      ]
+    },
+    "rollback": {
+      "evidence": [
+        "previous tag identified; revert commit or re-tag previous version documented"
+      ]
+    }
+  }
+}

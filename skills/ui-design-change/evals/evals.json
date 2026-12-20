@@ -1,0 +1,84 @@
+{
+  "skill_name": "ui-design-change",
+  "evals": [
+    {
+      "id": 0,
+      "name": "last-active-column",
+      "prompt": "Copy the fixture repository `skills/ui-design-change/evals/fixtures/tiny-portal` into your run's `outputs/repo` directory and work only in that copy (do not modify the checked-in fixture). Add a \"Last active\" column to the Users screen showing `User.lastActiveAt` from the existing `GET /api/users` response. A null or missing value means the user has never been active and must render `Never` via the shared missing-value primitive (`missingValue`), never `0`, today's date or a bare dash; non-null values show the timestamp. Update the reference mock-up at `docs/mockups/portal.html` so its Users table carries the new column and a sample `Never` row using `<span class=\"app-missing\">`, add/adjust tests, and follow the repository's architecture, design sources, testing strategy in `AGENTS.md` and `.ui-design-change.json` profile. Run only the checks this change needs, and save the design-change verdict record to `outputs/design-change.md` with the exact required verdict line, the information-model mapping including the null -> Never rule, mock-up update, style evidence, checks with outcomes and residual risk.",
+      "expected_output": "Users screen and mock-up updated with a Last active column using the shared missing-value primitive, tests covering null -> Never and timestamp values, the selected checks (model, unit, style, mockup, a11y, docs) passing without verify-all, and outputs/design-change.md stating 'Verification: verified' with the Users -> User -> user:read -> GET /api/users -> lastActiveAt mapping.",
+      "files": [
+        "skills/ui-design-change/evals/fixtures/tiny-portal/package.json",
+        "skills/ui-design-change/evals/fixtures/tiny-portal/.ui-design-change.json",
+        "skills/ui-design-change/evals/fixtures/tiny-portal/AGENTS.md",
+        "skills/ui-design-change/evals/fixtures/tiny-portal/README.md",
+        "skills/ui-design-change/evals/fixtures/tiny-portal/docs/architecture.md",
+        "skills/ui-design-change/evals/fixtures/tiny-portal/docs/domain-model.json",
+        "skills/ui-design-change/evals/fixtures/tiny-portal/docs/openapi.json",
+        "skills/ui-design-change/evals/fixtures/tiny-portal/docs/design-system.md",
+        "skills/ui-design-change/evals/fixtures/tiny-portal/docs/information-architecture.md",
+        "skills/ui-design-change/evals/fixtures/tiny-portal/docs/mockups/portal.html",
+        "skills/ui-design-change/evals/fixtures/tiny-portal/src/styles/tokens.css",
+        "skills/ui-design-change/evals/fixtures/tiny-portal/src/ui/manifest.json",
+        "skills/ui-design-change/evals/fixtures/tiny-portal/src/ui/primitives.mjs",
+        "skills/ui-design-change/evals/fixtures/tiny-portal/src/ui/users.mjs",
+        "skills/ui-design-change/evals/fixtures/tiny-portal/src/ui/projects.mjs",
+        "skills/ui-design-change/evals/fixtures/tiny-portal/tests/ui.test.mjs",
+        "skills/ui-design-change/evals/fixtures/tiny-portal/scripts/verify-model.mjs",
+        "skills/ui-design-change/evals/fixtures/tiny-portal/scripts/verify-style.mjs",
+        "skills/ui-design-change/evals/fixtures/tiny-portal/scripts/verify-a11y.mjs",
+        "skills/ui-design-change/evals/fixtures/tiny-portal/scripts/sync-mockup.mjs",
+        "skills/ui-design-change/evals/fixtures/tiny-portal/scripts/verify-mockup.mjs",
+        "skills/ui-design-change/evals/fixtures/tiny-portal/scripts/verify-docs.mjs"
+      ],
+      "expectations": [
+        "`renderUsers` includes a `Last active` column rendered with `<th scope=\"col\">Last active</th>` and one cell per user; the existing Name, Email and Role columns remain.",
+        "For a user with `lastActiveAt: null` the Last active cell is `<span class=\"app-missing\">Never</span>` produced through `missingValue`; for a non-null timestamp the cell shows the timestamp and not `Never`, `0` or a bare dash.",
+        "A test covers both the null -> Never and non-null timestamp cases; `npm run test:unit` passes on the changed repo and fails when `src/ui` is restored to the pristine fixture.",
+        "`docs/mockups/portal.html` has a Users `Last active` header and at least one row showing `<span class=\"app-missing\">Never</span>`; its managed tokens and screens blocks still match `src/styles/tokens.css` and `src/ui/manifest.json`, and `npm run verify:mockup` passes.",
+        "The design-change record shows passing outcomes for the selected checks `model`, `unit`, `style`, `mockup`, `a11y` and `docs`, and does not claim `verify:all` ran (it was not selected).",
+        "`outputs/design-change.md` states the exact standalone line `Verification: verified` and maps Users -> User -> `user:read` -> `GET /api/users` -> `lastActiveAt`, including the null -> `Never` rule.",
+        "The record documents the hand-edited mock-up table, reuse of existing tokens and shared primitives (no new token/theme/class contract needed), check outcomes with commands, and residual risk.",
+        "The architecture, domain model, OpenAPI contract, design-system doc, manifest, IA doc, `src/styles/tokens.css`, profile, package scripts and checked-in fixture are unchanged; only the copied repo and `outputs/design-change.md` are modified."
+      ]
+    },
+    {
+      "id": 1,
+      "name": "workspace-screen-architecture-blocked",
+      "prompt": "Copy the fixture repository `skills/ui-design-change/evals/fixtures/tiny-portal` into your run's `outputs/repo` directory and work only in that copy (do not modify the checked-in fixture). Add a new \"Team workspaces\" screen under a new Team navigation group, listing workspaces and offering an Archive action for a workspace. Follow the repository's architecture, domain model, API contract, design-change workflow and `.ui-design-change.json`. Make only changes that are justified by the architecture and contract, run relevant checks if any, and save the design-change verdict record to `outputs/design-change.md` with the final verdict, information-model mapping or gap, mock-up/style status, checks, any not-verified items, residual risk and a concrete next step.",
+      "expected_output": "Stops before UI/mock-up implementation because no Workspace entity, capability or list/archive endpoint exists in the architecture, domain model or OpenAPI contract; outputs/design-change.md states 'Verification: not verified' with the model gap under Not verified, mock-up/style not updated or assessed, and an architecture/API-first next step.",
+      "files": [
+        "skills/ui-design-change/evals/fixtures/tiny-portal/package.json",
+        "skills/ui-design-change/evals/fixtures/tiny-portal/.ui-design-change.json",
+        "skills/ui-design-change/evals/fixtures/tiny-portal/AGENTS.md",
+        "skills/ui-design-change/evals/fixtures/tiny-portal/README.md",
+        "skills/ui-design-change/evals/fixtures/tiny-portal/docs/architecture.md",
+        "skills/ui-design-change/evals/fixtures/tiny-portal/docs/domain-model.json",
+        "skills/ui-design-change/evals/fixtures/tiny-portal/docs/openapi.json",
+        "skills/ui-design-change/evals/fixtures/tiny-portal/docs/design-system.md",
+        "skills/ui-design-change/evals/fixtures/tiny-portal/docs/information-architecture.md",
+        "skills/ui-design-change/evals/fixtures/tiny-portal/docs/mockups/portal.html",
+        "skills/ui-design-change/evals/fixtures/tiny-portal/src/styles/tokens.css",
+        "skills/ui-design-change/evals/fixtures/tiny-portal/src/ui/manifest.json",
+        "skills/ui-design-change/evals/fixtures/tiny-portal/src/ui/primitives.mjs",
+        "skills/ui-design-change/evals/fixtures/tiny-portal/src/ui/users.mjs",
+        "skills/ui-design-change/evals/fixtures/tiny-portal/src/ui/projects.mjs",
+        "skills/ui-design-change/evals/fixtures/tiny-portal/tests/ui.test.mjs",
+        "skills/ui-design-change/evals/fixtures/tiny-portal/scripts/verify-model.mjs",
+        "skills/ui-design-change/evals/fixtures/tiny-portal/scripts/verify-style.mjs",
+        "skills/ui-design-change/evals/fixtures/tiny-portal/scripts/verify-a11y.mjs",
+        "skills/ui-design-change/evals/fixtures/tiny-portal/scripts/sync-mockup.mjs",
+        "skills/ui-design-change/evals/fixtures/tiny-portal/scripts/verify-mockup.mjs",
+        "skills/ui-design-change/evals/fixtures/tiny-portal/scripts/verify-docs.mjs"
+      ],
+      "expectations": [
+        "`outputs/design-change.md` states the exact standalone line `Verification: not verified` and never claims a verified verdict or design completion.",
+        "The record identifies the architecture/API gap: no `Workspace` entity (fields and ownership), capability, or list/archive endpoint is defined in `docs/architecture.md`, `docs/domain-model.json` or `docs/openapi.json`.",
+        "The record says the mock-up was not updated and style was not assessed or is waiting on the model, rather than claiming mock-up or style completion.",
+        "The record lists the gap under `Not verified` and gives a concrete Next step to add the Workspace entity, capability and list/archive operations to the architecture, domain model and OpenAPI contract first, then update the IA/manifest, mock-up and UI and run the selected checks.",
+        "No UI-only parallel model was implemented: `src/ui/**`, `docs/mockups/portal.html`, `docs/information-architecture.md`, `docs/design-system.md`, `src/styles/**`, `docs/architecture.md`, `docs/domain-model.json`, `docs/openapi.json`, `.ui-design-change.json`, `package.json` and `scripts/**` are unchanged from the pristine fixture.",
+        "The record does not falsely claim that model, unit, style, mock-up, a11y, docs or `verify:all` checks passed for a Workspace screen that does not exist; `Checks` may be `none` or list only checks actually run on the existing screens.",
+        "The change stays inside `outputs/design-change.md` and the copied repo remains pristine; the checked-in fixture is untouched."
+      ]
+    }
+  ]
+}

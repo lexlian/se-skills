@@ -1,0 +1,26 @@
+{
+  "entries": [
+    {
+      "id": "legacy-api-version",
+      "pattern": "v1-legacy",
+      "mode": "literal",
+      "scope": ["src/**/*.ts"],
+      "allow": ["src/config.ts"],
+      "owner": "src/config.ts",
+      "reason": "ISSUE-123: the legacy API version literal must live only in the config module; copied literals drifted out of sync",
+      "enabled": true,
+      "strict": true
+    },
+    {
+      "id": "hot-path-log",
+      "pattern": "console.log",
+      "mode": "literal",
+      "scope": ["src/server/http.ts", "src/billing/tax.ts"],
+      "allow": [],
+      "owner": null,
+      "reason": "PRINCIPLE: no console.log on the request or billing hot path; pure prohibition with no owning occurrence",
+      "enabled": true,
+      "strict": true
+    }
+  ]
+}

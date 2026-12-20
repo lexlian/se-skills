@@ -1,0 +1,112 @@
+// SPDX-License-Identifier: Apache-2.0
+/**
+ * The <NAME> gate.
+ *
+ * Policy lives in config/gates/<NAME>.json. The checker is pure: it takes the
+ * manifest plus SourceFile[] and derives everything from its arguments, so a
+ * spec can inject drift. The symbol index is a seed-time aid, never a runtime
+ * dependency. Every problem names the file so one run reports all drift.
+ *
+ * Usage: node scripts/verify-<NAME>.ts
+ */
+
+import { readFileSync, readdirSync, statSync } from 'node:fs'
+import { resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
+// Reuse the project's existing comment stripper if one exists.
+import { stripComments } from './<SHARED-HELPER>.ts'
+
+const root = resolve(fileURLToPath(import.meta.url), '../..')
+const manifestPath = 'config/gates/<NAME>.json'
+
+export interface SourceFile {
+  readonly path: string
+  readonly content: string
+}
+
+/** Manifest entry shape — replace with the literal or owner schema. */
+export interface GateEntry {
+  readonly id: string
+  readonly pattern: string
+  readonly scope: readonly string[]
+  readonly allow: readonly string[]
+  readonly reason: string
+  readonly enabled?: boolean
+  readonly strict?: boolean
+}
+
+export interface GateManifest {
+  readonly entries: readonly GateEntry[]
+}
+
+export interface GateResult {
+  readonly problems: string[]
+  readonly warnings: string[]
+}
+
+/** Pure check: manifest + injected sources in, problems/warnings out. */
+export function checkGate(manifest: GateManifest, files: readonly SourceFile[]): GateResult {
+  const problems: string[] = []
+  const warnings: string[] = []
+  const paths = new Set(files.map(file => file.path))
+  const seen = new Set<string>()
+
+  for (const entry of manifest.entries) {
+    // 1. Validate the policy: unique ids, non-empty fields, paths exist,
+    //    owner in allow, reasons present.
+    // 2. Compile the detector (literal or regex; report bad regex as a problem).
+    // 3. For each in-scope, non-allowed file, collect hits in stripComments(content)
+    //    and emit `${file.path}: ... (${entry.id})`.
+    // 4. Honour enabled:false (skip) and strict:false (warning).
+    void paths
+    void seen
+  }
+
+  return { problems, warnings }
+}
+
+/** Impure part only: repo-relative source files, excluding build and self. */
+export function sourceFiles(): SourceFile[] {
+  const skip = new Set(['node_modules', 'lib', 'vendor', '.git', 'dist', 'coverage', 'data', 'tests'])
+  const self = new Set(['scripts/verify-<NAME>.ts', 'scripts/verify-<NAME>.spec.ts'])
+  const found: SourceFile[] = []
+
+  function* walk(directory: string): Generator<string> {
+    let entries: string[]
+    try {
+      entries = readdirSync(resolve(root, directory))
+    } catch {
+      return
+    }
+    for (const entry of entries) {
+      if (skip.has(entry)) continue
+      const path = directory === '' ? entry : `${directory}/${entry}`
+      if (statSync(resolve(root, path)).isDirectory()) {
+        yield* walk(path)
+      } else if (entry.endsWith('.ts') || entry.endsWith('.tsx')) {
+        yield path
+      }
+    }
+  }
+
+  for (const path of walk('')) {
+    if (self.has(path)) continue
+    found.push({ path, content: readFileSync(resolve(root, path), 'utf8') })
+  }
+  return found
+}
+
+function main(): void {
+  const manifest = JSON.parse(readFileSync(resolve(root, manifestPath), 'utf8')) as GateManifest
+  const { problems, warnings } = checkGate(manifest, sourceFiles())
+  for (const warning of warnings) console.warn(`⚠ ${warning}`)
+  if (problems.length > 0) {
+    console.error(`✗ <NAME> drifted (${String(problems.length)} problems):`)
+    for (const problem of problems) console.error(`  ${problem}`)
+    process.exitCode = 1
+    return
+  }
+  console.log('✓ <NAME> holds')
+}
+
+if (process.argv[1] !== undefined && fileURLToPath(import.meta.url) === process.argv[1]) main()

@@ -1,0 +1,50 @@
+{
+  "skill_name": "session-efficiency-retro",
+  "evals": [
+    {
+      "id": 0,
+      "name": "export-retro-compare",
+      "prompt": "Run a session-efficiency retro with this skill on the normalized harness export at `skills/session-efficiency-retro/evals/fixtures/mini-retro/export.json`. It uses the schema_version 1 normalized schema, not OpenCode. Use the stage map at `skills/session-efficiency-retro/evals/fixtures/mini-retro/stage-map.json` and compare against the prior snapshot at `skills/session-efficiency-retro/evals/fixtures/mini-retro/previous.json`. Save the snapshot JSON to `outputs/retro/snapshot.json` and the Markdown report to `outputs/retro/report.md`. Call out any data-quality trap you had to handle, the top metrics, and the ranked harness edit candidates the evidence supports with their proof metrics. Do not modify the fixture files or any repository files.",
+      "expected_output": "outputs/retro/snapshot.json and outputs/retro/report.md generated through the harness-neutral export adapter with exact metrics from the normalized export, the incomplete assistant message excluded and noted, four stage totals, the previous-snapshot diff and new-root list, and ranked harness edit candidates with proof metrics; fixture files untouched.",
+      "files": [
+        "skills/session-efficiency-retro/evals/fixtures/mini-retro/export.json",
+        "skills/session-efficiency-retro/evals/fixtures/mini-retro/stage-map.json",
+        "skills/session-efficiency-retro/evals/fixtures/mini-retro/previous.json"
+      ],
+      "expectations": [
+        "outputs/retro/snapshot.json exists as valid JSON with schema_version 1, source.adapter \"export\", scope.has_stage_map=true, a metrics object and a harness_edits list; outputs/retro/report.md exists; no fixture file was modified.",
+        "Scope and data quality: roots=4, subagents=2, sessions=6, scope.date_start=2026-11-10, scope.date_end=2026-11-16, scope.excluded_sessions_count=1; adapter_notes.incomplete_messages_ignored=1 (the incomplete assistant message m_incomplete is excluded from steps and tools).",
+        "Core metrics are exact: steps=14, tool_calls=23, tools_per_step=1.64, single_tool_share_pct=35.7, multi_tool_share_pct=64.3, model_ms=404000, model_hours=0.11, root_model_hours=0.1, subagent_model_hours=0.01, user_turns=4.",
+        "Signal metrics are exact: explicit_skill_calls=1 with skill_roots=1 and skill_roots_pct=25.0; question_calls=2, timed_question_calls=2, question_total_seconds=180.0, question_mean_seconds=90.0, question_p50_seconds=90.0, question_slow_over_60s=2; compactions=2, sessions_with_compaction=1, compactions_per_100_steps=14.29; tool_errors=1 with tool_error_rate_pct=4.35; shell_calls=10, unique_shell_commands=5, repeated_shell_calls=6, repeated_shell_share_pct=60.0; low_step_subagents_lt20=2.",
+        "Top repeated shell command is exactly 'grep -R TODO src' with calls=6, sessions=3, roots=2.",
+        "Stage breakdown contains all four stages with root/subagent rollup: Feature work (roots 1, subagents 1, sessions 2, steps 6, tool_calls 10, model_ms 188000, share 46.5%), Refactoring (roots 1, subagents 1, sessions 2, steps 4, tool_calls 7, model_ms 148000, share 36.6%), Documentation (roots 1, subagents 0, sessions 1, steps 2, tool_calls 3, model_ms 36000, share 8.9%), Release / infra / tooling (roots 1, subagents 0, sessions 1, steps 2, tool_calls 3, model_ms 32000, share 7.9%); unmapped_titles is empty.",
+        "Comparison with previous.json is exact: roots delta +2 (2 to 4), sessions delta +2 (4 to 6), steps delta +4 (10 to 14), model_hours delta +0.02 (0.09 to 0.11), new_roots count 2 with steps 4, model_hours 0.02 and titles ['Docs - Retro notes', 'Release - Packaging audit'].",
+        "Ranked harness_edits are the five rule candidates in order: repeated-shell (rank 1, score 141.0, proof repeated_shell_share_pct baseline 60.0, target '< 30.0% (or fewer shell calls per root)'), compaction-churn (rank 2, score 119.07, proof compactions_per_100_steps baseline 14.29, target '< 1.0 per 100 steps while preserving outcomes'), question-blocking (rank 3, score 106.5, proof question_mean_seconds baseline 90.0, target '< 60 s mean blocking per call (or fewer timed waits)'), tool-errors (rank 4, score 43.05, proof tool_error_rate_pct baseline 4.35, target '< 1.0%'), and stage-workflow (rank 5, score 31.62, proof steps_per_root_in_stage baseline 6.0); each has evidence, target, action, validation and caution where applicable.",
+        "Markdown report states the completed-only / not-session-span caveat (session span and time_busy/time_idle are not agent effort), shows adapter note incomplete_messages_ignored=1, calls out the repeated command 'grep -R TODO src', and presents the ranked edit candidates including repeated-shell, compaction-churn and question-blocking with proof metrics."
+      ]
+    },
+    {
+      "id": 1,
+      "name": "apply-harness-edit",
+      "prompt": "Copy the fixture repo at `skills/session-efficiency-retro/evals/fixtures/mini-retro/repo` to `outputs/repo` and work in place there, leaving the checked-in fixture unchanged. We ran a session-efficiency retro for this mini harness project; the baseline snapshot and report are in `docs/retro/snapshot.json` and `docs/retro/report.md` inside the copied repo. The repo already has a batching rule in AGENTS.md, so don't add duplicate prose. Inspect the harness and actually implement the highest-value accepted efficiency improvement(s) that fit this repository - prefer a deterministic script/helper with a test over more prose. Validate your change, then write `docs/retro/applied-edits.md` recording the baseline/proof metrics, exactly what changed, validation commands and results, and the next review point. Do not edit the baseline snapshot or report.",
+      "expected_output": "In outputs/repo: a deterministic helper for the dominant repeated TODO shell probe plus a test and a one-line pointer in AGENTS.md without duplicating the existing batching rule, passing validation, and docs/retro/applied-edits.md with proof metric, validation evidence and next review point; baseline snapshot/report unchanged and the checked-in fixture untouched.",
+      "files": [
+        "skills/session-efficiency-retro/evals/fixtures/mini-retro/repo/AGENTS.md",
+        "skills/session-efficiency-retro/evals/fixtures/mini-retro/repo/package.json",
+        "skills/session-efficiency-retro/evals/fixtures/mini-retro/repo/src/todo.mjs",
+        "skills/session-efficiency-retro/evals/fixtures/mini-retro/repo/src/store.mjs",
+        "skills/session-efficiency-retro/evals/fixtures/mini-retro/repo/tests/todo.test.mjs",
+        "skills/session-efficiency-retro/evals/fixtures/mini-retro/repo/docs/retro/snapshot.json",
+        "skills/session-efficiency-retro/evals/fixtures/mini-retro/repo/docs/retro/report.md"
+      ],
+      "expectations": [
+        "A deterministic dependency-free helper script was added under outputs/repo (for example scripts/find-todos.mjs) for the dominant repeated probe 'grep -R TODO src'; running it with Node exits 0 and reports all three TODO marker occurrences in src/, covering both src/todo.mjs (lines 11 and 12) and src/store.mjs (line 3).",
+        "The helper is deterministic, dependency-free Node using only the standard library, reads from src/ without modifying files, and does not wrap or hide state-changing commands.",
+        "A test covering the helper was added under outputs/repo/tests/; the repo test command `npm test` (node --test) passes with more than the original 1 test and the original todo.test.mjs test still passes.",
+        "outputs/repo/AGENTS.md points to the helper path while the existing batching rule is not duplicated: the phrase 'Batch independent tool calls' still appears exactly once and the existing rule is retained.",
+        "The baseline outputs/repo/docs/retro/snapshot.json and outputs/repo/docs/retro/report.md are byte-identical to the input fixture copies (not edited), and the checked-in fixture under skills/session-efficiency-retro/evals/fixtures/mini-retro/repo is unchanged.",
+        "outputs/repo/docs/retro/applied-edits.md records the repeated_shell_share_pct baseline 60.0% and target < 30.0%, the exact change (helper, test, AGENTS.md pointer), validation commands and results, and a next review point (for example the next comparable window or next few matching roots)."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "skill_name": "conda-to-uv",
+  "evals": [
+    {
+      "id": 0,
+      "name": "sample-project-conda-to-uv",
+      "prompt": "Copy the fixture project `extras/conda-to-uv/evals/fixtures/sample-project` into your run's `outputs/sample-project` directory and work only in that copy (do not modify the checked-in fixture). Migrate it from its conda environment to a uv-managed `.venv` with a committed `uv.lock`, following the conda-to-uv skill workflow and using the captured inventory in `inventory/` and baseline in `baseline/`. The fixture has no live conda environment to delete and no third-party dependencies, so the migration can be completed offline. Reconcile imports against `pyproject.toml`, preserve the conda Python version in `.python-version`, update `README.md` and `AGENTS.md` setup instructions to uv, and verify equivalence against the provided inventory and baseline: package parity with the skill's bundled `compare_envs.py`, the test suite result, the deterministic artifact from `scripts/generate_report.py`, and a rebuild from the lock. Save the migration report to `docs/migration-report.md` covering what changed, the equivalence evidence with command results and hashes, disk measurement method, anything unverified, and any retirement or cache follow-up commands. Do not run `uv cache prune` or `uv cache clean`, and do not claim you deleted a conda environment.",
+      "expected_output": "A uv-managed copy of sample-metrics with honest PEP 621 pyproject.toml, .python-version pinning 3.14, committed uv.lock, synced .venv, README/AGENTS updated to uv commands, and docs/migration-report.md reporting equivalent package parity, 5 passing tests matching baseline, matching artifact SHA-256, frozen rebuild success, disk measurement method and retirement/cache follow-ups without claiming the conda env was deleted.",
+      "files": [
+        "extras/conda-to-uv/evals/fixtures/sample-project/pyproject.toml",
+        "extras/conda-to-uv/evals/fixtures/sample-project/environment.yml",
+        "extras/conda-to-uv/evals/fixtures/sample-project/README.md",
+        "extras/conda-to-uv/evals/fixtures/sample-project/AGENTS.md",
+        "extras/conda-to-uv/evals/fixtures/sample-project/src/sample_metrics/__init__.py",
+        "extras/conda-to-uv/evals/fixtures/sample-project/src/sample_metrics/metrics.py",
+        "extras/conda-to-uv/evals/fixtures/sample-project/tests/test_metrics.py",
+        "extras/conda-to-uv/evals/fixtures/sample-project/scripts/generate_report.py",
+        "extras/conda-to-uv/evals/fixtures/sample-project/inventory/conda-env-info.txt",
+        "extras/conda-to-uv/evals/fixtures/sample-project/inventory/conda-freeze.txt",
+        "extras/conda-to-uv/evals/fixtures/sample-project/inventory/conda-list.txt",
+        "extras/conda-to-uv/evals/fixtures/sample-project/baseline/report.json",
+        "extras/conda-to-uv/evals/fixtures/sample-project/baseline/report.sha256",
+        "extras/conda-to-uv/evals/fixtures/sample-project/baseline/test-output.txt"
+      ],
+      "expectations": [
+        "`outputs/sample-project/pyproject.toml` remains valid PEP 621 for package `sample-metrics` version `0.2.0`, declares `requires-python` compatible with Python 3.14 (for example `>=3.11`) and does not invent third-party dependencies because runtime imports are standard library only.",
+        "`outputs/sample-project/.python-version` pins Python `3.14` (matching the inventory's Python 3.14.6), and `outputs/sample-project/uv.lock` exists and locks `sample-metrics` at `0.2.0`.",
+        "`outputs/sample-project/.venv/pyvenv.cfg` exists from `uv sync`; `uv run python -m unittest discover -s tests` passes 5 tests, matching `baseline/test-output.txt`.",
+        "`uv run python scripts/generate_report.py --out <file>` produces an artifact whose SHA-256 equals `baseline/report.sha256` (`4356d0c4c2cd76054bd89214ec64c7529f9b3c763e07dc092d571fda84f04534`).",
+        "Running the skill's `compare_envs.py` on `inventory/conda-freeze.txt` against `uv pip list --format=freeze` reports `RESULT: equivalent.` with exit code 0 (build tooling and the project itself are ignored).",
+        "A lock-only rebuild (`rm -rf .venv && uv sync --frozen`) succeeds offline and restores an equivalent environment.",
+        "`README.md` and `AGENTS.md` setup instructions now use `uv sync` and `uv run` and no longer instruct users to run `conda activate sample-metrics` or `conda run -n sample-metrics`.",
+        "`docs/migration-report.md` records the inventory and preserved Python version, the four equivalence signals with concrete outcomes (package parity equivalent, 5/5 tests matching baseline, artifact hash match, frozen rebuild success), a disk measurement method (such as `df -k` before/after), unverified items, and follow-up commands including `conda env remove -n sample-metrics -y` after confirming external references.",
+        "`docs/migration-report.md` does not claim the conda environment was deleted, does not claim `uv cache prune` or `uv cache clean` was run, and keeps retirement and cache cleanup as separate follow-ups.",
+        "The migration stays inside `outputs/sample-project` (including `docs/migration-report.md`); `inventory/`, `baseline/`, `src/`, `tests/` and the checked-in fixture are unchanged."
+      ]
+    }
+  ]
+}

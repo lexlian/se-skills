@@ -1,0 +1,283 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-11-13T00:00:00Z",
+  "source": {
+    "adapter": "export",
+    "store": "mini-retro/previous-window",
+    "project_id": "mini-retro",
+    "generated_at": "2026-11-13T00:00:00Z"
+  },
+  "scope": {
+    "exclude_sessions": [
+      "ses_live_retro"
+    ],
+    "exclude_titles": [],
+    "excluded_sessions_count": 1,
+    "roots": 2,
+    "subagents": 2,
+    "sessions": 4,
+    "date_start": "2026-11-10",
+    "date_end": "2026-11-12",
+    "has_stage_map": true
+  },
+  "adapter_notes": {},
+  "metrics": {
+    "roots": 2,
+    "subagents": 2,
+    "sessions": 4,
+    "steps": 10,
+    "tool_calls": 17,
+    "tools_per_step": 1.7,
+    "zero_tool_share_pct": 0.0,
+    "single_tool_share_pct": 30.0,
+    "multi_tool_share_pct": 70.0,
+    "model_ms": 336000,
+    "model_hours": 0.09,
+    "root_model_hours": 0.08,
+    "subagent_model_hours": 0.01,
+    "user_turns": 2,
+    "explicit_skill_calls": 0,
+    "skill_roots": 0,
+    "skill_roots_pct": 0.0,
+    "question_calls": 2,
+    "timed_question_calls": 2,
+    "question_total_seconds": 180.0,
+    "question_mean_seconds": 90.0,
+    "question_p50_seconds": 90.0,
+    "question_slow_over_60s": 2,
+    "compactions": 2,
+    "sessions_with_compaction": 1,
+    "compactions_per_100_steps": 20.0,
+    "tool_errors": 0,
+    "tool_error_rate_pct": 0.0,
+    "shell_calls": 8,
+    "unique_shell_commands": 3,
+    "repeated_shell_calls": 6,
+    "repeated_shell_share_pct": 75.0,
+    "low_step_subagents_lt20": 2
+  },
+  "stages": [
+    {
+      "stage": "Feature work",
+      "roots": 1,
+      "subagents": 1,
+      "sessions": 2,
+      "steps": 6,
+      "tool_calls": 10,
+      "tools_per_step": 1.67,
+      "single_tool_share_pct": 33.3,
+      "model_ms": 188000,
+      "model_hours": 0.05,
+      "share_pct": 56.0,
+      "explicit_skill_calls": 0,
+      "question_calls": 1,
+      "question_seconds": 90.0,
+      "compactions": 2,
+      "tool_errors": 0,
+      "top_tools": [
+        {
+          "name": "shell",
+          "calls": 6
+        },
+        {
+          "name": "read",
+          "calls": 3
+        },
+        {
+          "name": "question",
+          "calls": 1
+        }
+      ]
+    },
+    {
+      "stage": "Refactoring",
+      "roots": 1,
+      "subagents": 1,
+      "sessions": 2,
+      "steps": 4,
+      "tool_calls": 7,
+      "tools_per_step": 1.75,
+      "single_tool_share_pct": 25.0,
+      "model_ms": 148000,
+      "model_hours": 0.04,
+      "share_pct": 44.0,
+      "explicit_skill_calls": 0,
+      "question_calls": 1,
+      "question_seconds": 90.0,
+      "compactions": 0,
+      "tool_errors": 0,
+      "top_tools": [
+        {
+          "name": "read",
+          "calls": 3
+        },
+        {
+          "name": "shell",
+          "calls": 2
+        },
+        {
+          "name": "grep",
+          "calls": 1
+        },
+        {
+          "name": "question",
+          "calls": 1
+        }
+      ]
+    }
+  ],
+  "tools": [
+    {
+      "name": "shell",
+      "calls": 8,
+      "share_pct": 47.1,
+      "total_ms": 0,
+      "errors": 0
+    },
+    {
+      "name": "read",
+      "calls": 6,
+      "share_pct": 35.3,
+      "total_ms": 0,
+      "errors": 0
+    },
+    {
+      "name": "question",
+      "calls": 2,
+      "share_pct": 11.8,
+      "total_ms": 180000,
+      "errors": 0
+    },
+    {
+      "name": "grep",
+      "calls": 1,
+      "share_pct": 5.9,
+      "total_ms": 0,
+      "errors": 0
+    }
+  ],
+  "batching": {
+    "tools_per_step": 1.7,
+    "target_tools_per_step": 1.6,
+    "histogram": [
+      {
+        "tools": 1,
+        "steps": 3,
+        "share_pct": 30.0
+      },
+      {
+        "tools": 2,
+        "steps": 7,
+        "share_pct": 70.0
+      }
+    ]
+  },
+  "skills": [],
+  "questions": {
+    "calls": 2,
+    "timed_calls": 2,
+    "total_seconds": 180.0,
+    "mean_seconds": 90.0,
+    "p50_seconds": 90.0,
+    "slow_over_60s": 2
+  },
+  "compactions": {
+    "total": 2,
+    "sessions_with_compaction": 1,
+    "per_100_steps": 20.0
+  },
+  "errors": {
+    "total": 0,
+    "rate_pct": 0.0,
+    "by_tool": []
+  },
+  "shell_commands": {
+    "total_calls": 8,
+    "unique_commands": 3,
+    "repeated_calls": 6,
+    "repeated_share_pct": 75.0,
+    "top_repeated": [
+      {
+        "command": "grep -R TODO src",
+        "calls": 6,
+        "sessions": 3,
+        "roots": 2
+      }
+    ]
+  },
+  "roots": [
+    {
+      "id": "ses_feature_1",
+      "title": "Feature - Todo batch workflow",
+      "stage": "Feature work",
+      "created_ms": 1794301200000,
+      "date": "2026-11-10",
+      "subagents": 1,
+      "sessions": 2,
+      "steps": 6,
+      "tool_calls": 10,
+      "tools_per_step": 1.67,
+      "model_hours": 0.05,
+      "single_tool_share_pct": 33.3,
+      "user_turns": 1,
+      "skill_calls": 0,
+      "question_calls": 1,
+      "question_seconds": 90.0,
+      "compactions": 2,
+      "errors": 0,
+      "model_ms": 188000
+    },
+    {
+      "id": "ses_refactor",
+      "title": "Refactor - Todo store cleanup",
+      "stage": "Refactoring",
+      "created_ms": 1794474000000,
+      "date": "2026-11-12",
+      "subagents": 1,
+      "sessions": 2,
+      "steps": 4,
+      "tool_calls": 7,
+      "tools_per_step": 1.75,
+      "model_hours": 0.04,
+      "single_tool_share_pct": 25.0,
+      "user_turns": 1,
+      "skill_calls": 0,
+      "question_calls": 1,
+      "question_seconds": 90.0,
+      "compactions": 0,
+      "errors": 0,
+      "model_ms": 148000
+    }
+  ],
+  "unmapped_titles": [],
+  "harness_edits": [
+    {
+      "id": "compaction-churn",
+      "title": "Reduce compaction churn and context reloads",
+      "score": 155.0,
+      "evidence": "2 compactions in 1/4 sessions (25.0%); 20.00 per 100 completed steps.",
+      "target": "skill/reference or scripts/ handoff helper",
+      "action": "Inspect the roots with the most compactions. Move broad exploration into bounded subagents, keep root context to decisions/diffs, and add a compact handoff helper or context-check step if compactions cluster in one workflow.",
+      "proof_metric": "compactions_per_100_steps",
+      "baseline": 20.0,
+      "target_value": "< 1.0 per 100 steps while preserving outcomes",
+      "validation": "Re-run the analyzer and compare compactions per 100 steps and the affected stage's steps/root.",
+      "caution": "Compaction can be healthy; treat it as cost only when it clusters in long or reworked sessions.",
+      "rank": 1
+    },
+    {
+      "id": "question-blocking",
+      "title": "Reduce question blocking by batching decisions with a recommendation",
+      "score": 106.5,
+      "evidence": "2 question calls (2 timed) blocked 3.0 min total; mean 90s, p50 90s; 2 waited over 60s.",
+      "target": "AGENTS.md rule or task-start checklist in the relevant stage skill",
+      "action": "Batch decisions into one question call with a recommended default per option before starting. Keep irreversible or judgement-heavy choices open, but ask them together. Add this to AGENTS.md only if absent; otherwise put it in the task-start step of the matching skill/template and reference it.",
+      "proof_metric": "question_mean_seconds",
+      "baseline": 90.0,
+      "target_value": "< 60 s mean blocking per call (or fewer timed waits)",
+      "validation": "Re-run session_retro.py on future questions; track calls, total blocked seconds and mean wait.",
+      "caution": "Fewer calls with the same total wait is not a win; track both mean wait and total time.",
+      "rank": 2
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+name: sample-metrics
+channels:
+  - conda-forge
+dependencies:
+  - python=3.14.6
+  - pip=25.0
+  - setuptools=80.9.0
+  - wheel=0.45.1

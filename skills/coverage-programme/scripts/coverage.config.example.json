@@ -1,0 +1,23 @@
+{
+  "$comment": "Scope for the coverage gates. Copy to the project root as coverage.config.json. `sourceRoots` is what the denominator walks; `include`/`exclude` are globs relative to the project root. For a monorepo use sourceRoots like [\"packages/*/src\"] and groupBy \"package\". Paths in this file and in coverage-thresholds.json are always repo-relative POSIX.",
+  "sourceRoots": ["src"],
+  "include": ["**/*.ts", "**/*.tsx"],
+  "exclude": [
+    "**/*.d.ts",
+    "**/*.spec.ts",
+    "**/*.test.ts",
+    "**/__tests__/**",
+    "**/__mocks__/**",
+    "**/fixtures/**",
+    "**/generated/**"
+  ],
+  "report": "coverage/coverage-summary.json",
+  "lcov": "coverage/lcov.info",
+  "thresholds": "coverage-thresholds.json",
+  "groupBy": "package",
+  "goals": { "lines": 90, "branches": 85 },
+  "diff": {
+    "changed": { "lines": 90, "branches": 85 },
+    "added": { "lines": 80, "branches": 80 }
+  }
+}

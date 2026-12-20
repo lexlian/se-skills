@@ -1,0 +1,137 @@
+[
+  {
+    "id": "APP-101",
+    "title": "Receipt totals drift from monthly report",
+    "description": "Support saw receipts and the monthly report disagree by one cent on some invoices.",
+    "close_reason": "Root cause: src/reports/summary.ts hand-rolls money formatting instead of importing formatMoney from src/billing/format.ts. The receipt rounding branch was patched, but duplicate formatters remain in src/reports/summary.ts and src/api/receipt.ts.",
+    "issue_type": "bug",
+    "labels": ["bug", "billing"],
+    "created_at": "2026-01-08T09:12:00Z"
+  },
+  {
+    "id": "APP-102",
+    "title": "Month boundary assigns late-evening invoices to the wrong bucket",
+    "description": "Invoices issued late in the day landed in the wrong monthly bucket.",
+    "close_reason": "Root cause: month derived independently in src/reports/window.ts (issuedAt.slice(0, 7)) and src/reports/summary.ts instead of monthKeyOf in src/billing/period.ts. One reader was fixed; both derived copies remain.",
+    "issue_type": "bug",
+    "labels": ["bug", "reporting"],
+    "created_at": "2026-01-15T14:30:00Z"
+  },
+  {
+    "id": "APP-103",
+    "title": "Export ignores configured currency",
+    "description": "CSV export headers showed USD even when the configured currency changed.",
+    "close_reason": "Root cause: src/reports/export.ts and src/api/receipt.ts pass a hardcoded 'USD' instead of CURRENCY from src/config.ts. The header label was changed once; both literal call sites remain.",
+    "issue_type": "bug",
+    "labels": ["bug", "reporting"],
+    "created_at": "2026-01-22T11:05:00Z"
+  },
+  {
+    "id": "APP-104",
+    "title": "Tax preview disagrees with configured tax rate",
+    "description": "Changing the tax rate in config had no effect on preview totals.",
+    "close_reason": "Root cause: src/billing/tax.ts computes the rate with a hardcoded 0.2 instead of reading TAX_RATE from src/config.ts. The legacy screen that reported it was removed; the literal in tax.ts remains.",
+    "issue_type": "bug",
+    "labels": ["bug", "billing"],
+    "created_at": "2026-01-29T16:45:00Z"
+  },
+  {
+    "id": "APP-105",
+    "title": "Server binds hardcoded 8080 despite DEFAULT_PORT",
+    "description": "Setting DEFAULT_PORT in config still left the service listening on 8080.",
+    "close_reason": "Root cause: src/server/http.ts binds the literal 8080 beside DEFAULT_PORT in src/config.ts. A docs note was added; the literal remains.",
+    "issue_type": "bug",
+    "labels": ["bug", "server"],
+    "created_at": "2026-02-03T08:20:00Z"
+  },
+  {
+    "id": "APP-106",
+    "title": "Report status filter drops archived invoices",
+    "description": "Archived invoices were missing from report filters while the canonical status list included them.",
+    "close_reason": "Root cause: src/billing/statuses.ts is a hand-maintained mirror of INVOICE_STATUSES from src/billing/status.ts and omits 'archived'. The export UI was patched; the mirror remains.",
+    "issue_type": "bug",
+    "labels": ["bug", "billing"],
+    "created_at": "2026-02-10T10:00:00Z"
+  },
+  {
+    "id": "APP-107",
+    "title": "Recent invoices with count 0 returns everything",
+    "description": "A request for the most recent 0 invoices returned the entire list.",
+    "close_reason": "Root cause: src/reports/window.ts calls items.slice(-count); slice(-0) equals slice(0) and keeps every row. One route added a caller-side guard; the helper still uses slice(-count).",
+    "issue_type": "bug",
+    "labels": ["bug", "reporting"],
+    "created_at": "2026-02-17T13:40:00Z"
+  },
+  {
+    "id": "APP-108",
+    "title": "Unpaid receipt marked paid when metadata present",
+    "description": "Any receipt with an attached metadata object displayed as paid.",
+    "close_reason": "Root cause: src/api/receipt.ts derives paid from Boolean(request.metadata) instead of an invoice status field. The badge was hidden in one view; the inference remains in buildReceipt.",
+    "issue_type": "bug",
+    "labels": ["bug", "api"],
+    "created_at": "2026-02-24T09:55:00Z"
+  },
+  {
+    "id": "APP-109",
+    "title": "Malformed receipt JSON becomes a 500",
+    "description": "Invalid receipt payloads surfaced as internal server errors instead of client-facing errors.",
+    "close_reason": "Root cause: src/api/receipt.ts catches parse failures and returns null, so callers cannot distinguish not-found from malformed input. A route hint was added; the null return remains.",
+    "issue_type": "bug",
+    "labels": ["bug", "api"],
+    "created_at": "2026-03-02T15:10:00Z"
+  },
+  {
+    "id": "APP-110",
+    "title": "Request listener leaks and fires MaxListeners warning",
+    "description": "Long-running server processes logged listener warnings and handled each request twice.",
+    "close_reason": "Root cause: src/server/http.ts attaches a handler via host.on('request', ...) on every request and never removes it. A test reset was added; the attach helper still registers without cleanup.",
+    "issue_type": "bug",
+    "labels": ["bug", "server"],
+    "created_at": "2026-03-09T12:25:00Z"
+  },
+  {
+    "id": "APP-111",
+    "title": "Consolidate shared money helpers into one canonical owner",
+    "description": "Refactor finding: receipt and report modules copy formatMoney logic instead of using src/billing/format.ts.",
+    "close_reason": "Deferred; duplicates remain in src/reports/summary.ts and src/api/receipt.ts.",
+    "issue_type": "task",
+    "labels": ["refactor", "billing"],
+    "created_at": "2026-03-12T10:15:00Z"
+  },
+  {
+    "id": "APP-112",
+    "title": "Refactor: single date-window helper for reports",
+    "description": "Report modules re-derive month keys and duplicate window trimming.",
+    "close_reason": "Deferred; src/reports/window.ts still re-derives month keys and mishandles count 0.",
+    "issue_type": "task",
+    "labels": ["refactor", "reporting"],
+    "created_at": "2026-03-16T11:30:00Z"
+  },
+  {
+    "id": "APP-113",
+    "title": "D-001: money is stored as integer minor units and src/billing/format.ts is the only formatter",
+    "description": "Design decision: all monetary values cross module boundaries as integer minor units; formatting goes through the canonical helper.",
+    "close_reason": "Accepted; documented in docs/decisions.md and enforced by review only.",
+    "issue_type": "decision",
+    "labels": ["decision"],
+    "created_at": "2026-01-05T09:00:00Z"
+  },
+  {
+    "id": "APP-114",
+    "title": "D-002: all runtime configuration lives in src/config.ts",
+    "description": "Design decision: modules must not read process.env directly or copy configuration literals.",
+    "close_reason": "Accepted; documented in docs/decisions.md. No static enforcement exists yet.",
+    "issue_type": "decision",
+    "labels": ["decision"],
+    "created_at": "2026-01-06T09:30:00Z"
+  },
+  {
+    "id": "APP-115",
+    "title": "D-003: parse and lookup failures return typed errors, never null",
+    "description": "Design decision: API boundaries distinguish malformed input, not-found and internal failures with typed errors.",
+    "close_reason": "Accepted; documented in docs/decisions.md. Callers like src/api/receipt.ts still return null.",
+    "issue_type": "decision",
+    "labels": ["decision", "api"],
+    "created_at": "2026-01-07T10:00:00Z"
+  }
+]

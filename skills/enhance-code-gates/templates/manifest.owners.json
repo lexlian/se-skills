@@ -1,0 +1,19 @@
+{
+  "entries": [
+    {
+      "symbol": "EXAMPLE_SYMBOL",
+      "owner": "src/core/example.ts",
+      "declarationKind": "function",
+      "adapters": [
+        {
+          "path": "src/api/example.ts",
+          "reason": "thin route projection; pinned by example-conformance.spec.ts"
+        },
+        {
+          "path": "src/core/index.ts",
+          "reason": "module barrel re-export of the canonical helper"
+        }
+      ]
+    }
+  ]
+}
