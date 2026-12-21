@@ -1,5 +1,7 @@
 # Lifecycle
 
+English | [简体中文](lifecycle.zh-CN.md)
+
 This page is the map of the harness. A task enters through `AGENTS.md`, is
 routed to **one** phase skill (plus its references), and leaves with the
 artifact and verdict listed below. Profiles hold the repository's real

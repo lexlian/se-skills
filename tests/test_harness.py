@@ -151,6 +151,106 @@ class RepoValidationTests(unittest.TestCase):
             problems = se_harness.validate_repo(root)
             self.assertTrue(any("does not exist" in p for p in problems), problems)
 
+    def test_validate_requires_translation_pairs(self) -> None:
+        for source_rel, zh_rel in se_harness.TRANSLATION_PAIRS:
+            self.assertTrue((REPO / source_rel).is_file(), source_rel)
+            self.assertTrue((REPO / zh_rel).is_file(), zh_rel)
+
+    def test_validate_catches_missing_translation(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = copy_repo(Path(tmp) / "repo")
+            (root / "README.zh-CN.md").unlink()
+            problems = se_harness.validate_repo(root)
+            self.assertTrue(
+                any("README.zh-CN.md: translation missing" in p for p in problems),
+                problems,
+            )
+
+    def test_validate_catches_missing_language_link(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = copy_repo(Path(tmp) / "repo")
+            english = root / "docs" / "lifecycle.md"
+            original = english.read_text(encoding="utf-8")
+            changed = "\n".join(
+                line for line in original.splitlines() if "lifecycle.zh-CN.md" not in line
+            )
+            self.assertNotEqual(original, changed)
+            english.write_text(changed.rstrip("\n") + "\n", encoding="utf-8")
+            problems = se_harness.validate_repo(root)
+            self.assertTrue(
+                any(
+                    "docs/lifecycle.md: missing language link to "
+                    "'docs/lifecycle.zh-CN.md'" in p
+                    for p in problems
+                ),
+                problems,
+            )
+
+    def test_validate_catches_broken_link_in_translation(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = copy_repo(Path(tmp) / "repo")
+            zh = root / "docs" / "lifecycle.zh-CN.md"
+            zh.write_text(
+                zh.read_text(encoding="utf-8") + "\n[broken](missing.zh-CN.md)\n",
+                encoding="utf-8",
+            )
+            problems = se_harness.validate_repo(root)
+            self.assertTrue(
+                any(
+                    "docs/lifecycle.zh-CN.md: broken link target 'missing.zh-CN.md'"
+                    in p
+                    for p in problems
+                ),
+                problems,
+            )
+
+    def test_validate_catches_fenced_block_mismatch_and_unclosed_fence(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = copy_repo(Path(tmp) / "repo")
+            zh = root / "docs" / "adoption.zh-CN.md"
+            original = zh.read_text(encoding="utf-8")
+            zh.write_text(
+                original + "\n```text\nextra block\n```\n", encoding="utf-8"
+            )
+            problems = se_harness.validate_repo(root)
+            self.assertTrue(
+                any("fenced code blocks differ from 'docs/adoption.md'" in p for p in problems),
+                problems,
+            )
+            zh.write_text(original + "\n```text\nunclosed\n", encoding="utf-8")
+            problems = se_harness.validate_repo(root)
+            self.assertTrue(
+                any("unclosed fenced code block" in p for p in problems),
+                problems,
+            )
+
+    def test_validate_catches_skill_sidecar_contract_violations(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = copy_repo(Path(tmp) / "repo")
+            zh = root / "skills" / "change-verification" / "SKILL.zh-CN.md"
+            original = zh.read_text(encoding="utf-8")
+            zh.write_text(
+                "---\nname: change-verification\n---\n\n" + original,
+                encoding="utf-8",
+            )
+            zh.write_text(
+                zh.read_text(encoding="utf-8")
+                + "\n[broken](references/missing.md)\n",
+                encoding="utf-8",
+            )
+            problems = se_harness.validate_repo(root)
+            self.assertTrue(
+                any("must not duplicate YAML frontmatter" in p for p in problems),
+                problems,
+            )
+            self.assertTrue(
+                any(
+                    "broken link target 'references/missing.md'" in p
+                    for p in problems
+                ),
+                problems,
+            )
+
 
 class InitDoctorTests(unittest.TestCase):
     def test_init_empty_project_and_idempotent(self) -> None:
@@ -180,6 +280,14 @@ class InitDoctorTests(unittest.TestCase):
             self.assertFalse((target / ".agents" / "skills" / "blackbox-qa" / "evals").exists())
             installed_skill = target / ".agents" / "skills" / "change-verification" / "SKILL.md"
             self.assertTrue(installed_skill.is_file())
+            installed_zh = (
+                target / ".agents" / "skills" / "change-verification" / "SKILL.zh-CN.md"
+            )
+            self.assertTrue(installed_zh.is_file())
+            self.assertFalse(installed_zh.read_text(encoding="utf-8").startswith("---"))
+            self.assertIn("SKILL.zh-CN.md", manifest["skills"]["change-verification"]["files"])
+            self.assertNotIn("AGENTS.zh-CN.md", agents)
+            self.assertNotIn("English | [简体中文]", agents)
             for profile in (
                 ".change-verification.json",
                 ".ui-design-change.json",
@@ -211,6 +319,9 @@ class InitDoctorTests(unittest.TestCase):
             self.assertIn("conda-to-uv", manifest["skills"])
             self.assertTrue(
                 (target / ".agents" / "skills" / "conda-to-uv" / "SKILL.md").is_file()
+            )
+            self.assertTrue(
+                (target / ".agents" / "skills" / "conda-to-uv" / "SKILL.zh-CN.md").is_file()
             )
             doctor = run_tool("se_harness.py", "doctor", str(target))
             self.assertEqual(doctor.returncode, 0, doctor.stdout)

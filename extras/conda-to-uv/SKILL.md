@@ -3,8 +3,10 @@ name: conda-to-uv
 description: Migrate a Python project from a conda environment to a uv-managed .venv with a committed lockfile, proving the new environment behaves identically before the old one is deleted. Use whenever someone wants to replace conda (or pip/pipenv/poetry/virtualenv) with uv, asks to "use uv instead of conda", "convert this env to uv", "drop the conda env", "save disk space from conda envs", "add a uv.lock to this repo", or is modernising a research/ML repo whose setup docs say `conda activate`. Also use when a project has both a pyproject.toml and a conda env that has drifted from it, or when someone asks how much disk an environment really costs.
 license: MIT
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
 ---
+
+English | [简体中文](SKILL.zh-CN.md)
 
 # conda → uv migration
 

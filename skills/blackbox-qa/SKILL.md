@@ -16,8 +16,10 @@ description: >
   Playwright mechanics without a black-box brief.
 license: MIT
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
 ---
+
+English | [简体中文](SKILL.zh-CN.md)
 
 # Black-box QA
 

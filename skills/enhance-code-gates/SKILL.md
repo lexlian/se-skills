@@ -3,8 +3,10 @@ name: enhance-code-gates
 description: Mine a development project's closed issues, decisions, docs and git history for recurring root causes, then enhance its code gates — lint rules, data-driven static checks, and other semantic verification mechanisms — so the same class of bug cannot recur. Use whenever someone asks to "enhance our code gates", "learn from our closed issues", "what do our bugs keep teaching us", "find recurring root causes", "turn this lesson into a lint rule", "add a static gate for an invariant", "stop this class of bug from recurring", "what can we gate from our closed bugs", "run a gate-mining adoption trial", or wants a TypeScript/JavaScript codebase to enforce a convention mechanically. Targets TypeScript projects first but generalizes to any repo with an issue tracker and an aggregate check command.
 license: MIT
 metadata:
-  version: "1.2.0"
+  version: "1.2.1"
 ---
+
+English | [简体中文](SKILL.zh-CN.md)
 
 # Enhance code gates from closed issues
 

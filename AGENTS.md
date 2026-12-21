@@ -1,5 +1,7 @@
 # AGENTS.md
 
+English | [简体中文](AGENTS.zh-CN.md)
+
 **Goal:** deliver correct, maintainable software quickly with minimal human
 intervention. Agents do the work; evidence decides when it is done.
 

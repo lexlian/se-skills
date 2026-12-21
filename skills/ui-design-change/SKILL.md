@@ -3,8 +3,10 @@ name: ui-design-change
 description: Guide a UI design change from the architecture-backed information model through mock-up/design-source updates and style consistency to implementation checks and an explicit verdict. Use whenever someone asks to add or change a UI screen, panel, field, action, navigation or information architecture, mock-up, widget, theme, design token, status or UI copy; asks whether a UI change matches the architecture, domain model, API contract or design system; needs to update mock-ups alongside the app; or before claiming a UI change is done. Works for any project or framework through a small repository profile and bundles a deterministic planner and record checker. Not for campaign-level redesigns or independent UI QA audits.
 license: MIT
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
 ---
+
+English | [简体中文](SKILL.zh-CN.md)
 
 # UI design change
 

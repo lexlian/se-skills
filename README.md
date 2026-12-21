@@ -1,5 +1,7 @@
 # se-skills
 
+English | [简体中文](README.zh-CN.md)
+
 A portable **software-engineering harness** for coding agents: one router rule
 set, eight phase skills, deterministic checks, repo-local profiles, fixture-
 backed evals, and a release-readiness planner.
@@ -145,3 +147,5 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) and
 ```bash
 python3 tools/se_harness.py check
 ```
+
+Translation conventions and sync rules are in [docs/translations.md](docs/translations.md).

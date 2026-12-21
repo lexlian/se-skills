@@ -3,8 +3,10 @@ name: change-verification
 description: Verify a code, config or documentation change with the smallest proof that would fail if the change were wrong, then finish with an explicit verified / not verified verdict, residual risk and next step. Use whenever someone asks what tests to run for this change, how to test or verify a fix or feature, whether a change is done/ready to merge/release, for a minimal test plan or pre-completion check, for a one-command bug reproduction and regression test, or before claiming an agent completed a task. Works for any repository or language through a small command profile and bundles a deterministic planner and record checker. Not for campaign-level coverage programmes, independent black-box QA passes, or structural refactoring audits.
 license: MIT
 metadata:
-  version: "1.2.0"
+  version: "1.2.1"
 ---
+
+English | [简体中文](SKILL.zh-CN.md)
 
 # Change verification
 

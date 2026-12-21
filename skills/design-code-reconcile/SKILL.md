@@ -3,8 +3,10 @@ name: design-code-reconcile
 description: Reconcile a written design or component spec against the shipped codebase, turn every real mismatch into a recorded decision, and deliver the fixes as a tracked epic worked in parallel. Also writes a one-page pre-code design brief (problem, observable contract, alternatives, seam owner, acceptance proofs, tracker handoff) before implementing a new component or feature. Use whenever someone asks to audit a design doc against the code, asks "is this actually implemented?", wants design/code drift analyzed, wants a component spec reconciled or refreshed, wants a tracked epic plus child work items derived from a design, wants a design brief or design decision grilled and recorded before implementation, or wants a design doc written before coding. Also use when a plan claims a capability (roles, caching, multi-tenancy, quotas, exports) that the code only partly wires, or when docs and code must be brought back into agreement after a parallel build.
 license: MIT
 metadata:
-  version: "1.2.0"
+  version: "1.2.1"
 ---
+
+English | [简体中文](SKILL.zh-CN.md)
 
 # Design ⇄ code reconciliation
 

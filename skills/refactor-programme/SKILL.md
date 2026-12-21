@@ -3,8 +3,10 @@ name: refactor-programme
 description: Find and execute structural refactors in a real codebase without moving behaviour. Audit the as-built shape, name each duplicated fact with file:line evidence, quantify the cost, write a findings document, settle the decisions with the owner, and deliver the fixes as gated waves. Use when someone asks to find refactoring opportunities, clean up a component or module, reduce duplication, consolidate a seam, make something "the one source of truth", plan or execute a refactor, or says "refactor component X" / "what would you refactor here?". Also use when a feature has just landed and the same fact now has several homes, or when a library is fully tested but no request path calls it. Not for behaviour changes hidden inside a cleanup, ordinary bug fixing with no structural goal, or design-vs-code drift (reconcile the docs first).
 license: MIT
 metadata:
-  version: "1.3.0"
+  version: "1.3.1"
 ---
+
+English | [简体中文](SKILL.zh-CN.md)
 
 # Refactor programme
 

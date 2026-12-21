@@ -141,7 +141,7 @@ find fixtures -type f | sort | xargs shasum -a 256 > fixture-baseline.sha256
 | Command | Purpose |
 |---|---|
 | `list` | List core skills and extras with version and description. |
-| `validate` | Static repo contract: docs, skills, frontmatter, links, portability, eval schema, fixture baselines, profiles, syntax. |
+| `validate` | Static repo contract: docs, skills, translations, frontmatter, links, portability, eval schema, fixture baselines, profiles, syntax. |
 | `check` | `validate` + executable selftests + JS/Python syntax + unit tests. |
 | `init DIR` | Install/merge harness into a project safely and idempotently. |
 | `doctor DIR` | Verify an installation against `.se-harness.json`. |
@@ -152,8 +152,13 @@ commands. Profile templates live in `tools/profiles/`.
 ## Unit tests
 
 Harness changes need tests under `tests/`. Tests use `tempfile` and never
-modify the checkout. They cover validation, init/merge/update/doctor, release
-plan gaps and record validation. Run `python3 tools/se_harness.py check`.
+modify the checkout. They cover validation, translation pairs/links/code-fence
+parity, init/merge/update/doctor, release plan gaps and record validation. Run
+`python3 tools/se_harness.py check`.
+
+When adding or changing reader docs or skills, keep the Simplified Chinese
+sidecars and language links in sync as described in
+[docs/translations.md](translations.md).
 
 ## Release the repository
 

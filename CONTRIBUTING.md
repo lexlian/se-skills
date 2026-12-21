@@ -46,6 +46,9 @@ the portability rules are part of the contract.
    fixture.
 4. Update `AGENTS.md` routing if a trigger or artifact changed, and add an
    entry to `CHANGELOG.md`.
+5. Update the Simplified Chinese sidecar (`*.zh-CN.md`) in the same change;
+   see [docs/translations.md](docs/translations.md) for scope, format and sync
+   rules.
 
 ## Before opening a pull request
 

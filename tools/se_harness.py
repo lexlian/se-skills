@@ -43,6 +43,7 @@ REQUIRED_ROOT_FILES = (
     "docs/adoption.md",
     "docs/authoring.md",
     "docs/provenance.md",
+    "docs/translations.md",
     "docs/playbooks/release.md",
     "tools/se_harness.py",
     "tools/release_plan.py",
@@ -61,6 +62,51 @@ PROJECT_END = "<!-- se-harness:project:end -->"
 LOCAL_START = "<!-- se-harness:local:start -->"
 LOCAL_END = "<!-- se-harness:local:end -->"
 LINK_RE = re.compile(r"(?<!!)\[[^\]]*\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
+FENCE_OPEN_RE = re.compile(r"^(\s*)(`{3,}|~{3,})(.*)$")
+
+TRANSLATION_PAIRS: tuple[tuple[str, str], ...] = (
+    ("README.md", "README.zh-CN.md"),
+    ("AGENTS.md", "AGENTS.zh-CN.md"),
+    ("docs/lifecycle.md", "docs/lifecycle.zh-CN.md"),
+    ("docs/adoption.md", "docs/adoption.zh-CN.md"),
+    ("docs/playbooks/release.md", "docs/playbooks/release.zh-CN.md"),
+    (
+        "skills/design-code-reconcile/SKILL.md",
+        "skills/design-code-reconcile/SKILL.zh-CN.md",
+    ),
+    (
+        "skills/ui-design-change/SKILL.md",
+        "skills/ui-design-change/SKILL.zh-CN.md",
+    ),
+    (
+        "skills/change-verification/SKILL.md",
+        "skills/change-verification/SKILL.zh-CN.md",
+    ),
+    (
+        "skills/refactor-programme/SKILL.md",
+        "skills/refactor-programme/SKILL.zh-CN.md",
+    ),
+    (
+        "skills/blackbox-qa/SKILL.md",
+        "skills/blackbox-qa/SKILL.zh-CN.md",
+    ),
+    (
+        "skills/coverage-programme/SKILL.md",
+        "skills/coverage-programme/SKILL.zh-CN.md",
+    ),
+    (
+        "skills/enhance-code-gates/SKILL.md",
+        "skills/enhance-code-gates/SKILL.zh-CN.md",
+    ),
+    (
+        "skills/session-efficiency-retro/SKILL.md",
+        "skills/session-efficiency-retro/SKILL.zh-CN.md",
+    ),
+    (
+        "extras/conda-to-uv/SKILL.md",
+        "extras/conda-to-uv/SKILL.zh-CN.md",
+    ),
+)
 
 FORBIDDEN_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
     ("personal host path", re.compile(r"/(?:Users|home)/[A-Za-z0-9._-]+/")),
@@ -178,25 +224,146 @@ def scan_text(base: Path) -> list[tuple[Path, int, str]]:
     return hits
 
 
+def strip_code_for_links(text: str) -> str:
+    """Remove fenced code blocks and inline code spans before link scanning."""
+    kept: list[str] = []
+    fence_char: str | None = None
+    fence_len = 0
+    for line in text.splitlines():
+        if fence_char is not None:
+            close_re = re.compile(
+                r"^\s*" + re.escape(fence_char) + "{" + str(fence_len) + r",}\s*$"
+            )
+            if close_re.match(line):
+                fence_char = None
+            continue
+        match = FENCE_OPEN_RE.match(line)
+        if match:
+            fence = match.group(2)
+            fence_char, fence_len = fence[0], len(fence)
+            continue
+        kept.append(line)
+    without_fences = "\n".join(kept)
+    return re.sub(r"`[^`\n]*`", "", without_fences)
+
+
+def local_link_targets(path: Path) -> list[str]:
+    text = strip_code_for_links(read_text(path))
+    targets: list[str] = []
+    for match in LINK_RE.finditer(text):
+        target = match.group(1).strip()
+        if not target or target.startswith(("#", "http://", "https://", "mailto:", "/")):
+            continue
+        target = target.split("#", 1)[0].split("?", 1)[0]
+        if not target or any(ch in target for ch in ("<", ">", "{", "}", "*")):
+            continue
+        targets.append(target)
+    return targets
+
+
+def validate_file_links(root: Path, path: Path) -> list[str]:
+    problems: list[str] = []
+    try:
+        rel = path.relative_to(root).as_posix()
+    except ValueError:
+        rel = path.as_posix()
+    for target in local_link_targets(path):
+        if not (path.parent / target).resolve().exists():
+            problems.append(f"{rel}: broken link target '{target}'")
+    return problems
+
+
 def validate_markdown_links(skill_dir: Path) -> list[str]:
     problems: list[str] = []
-    for path in [skill_dir / "SKILL.md", *sorted((skill_dir / "references").glob("*.md"))] if (skill_dir / "references").is_dir() else [skill_dir / "SKILL.md"]:
-        if not path.is_file():
+    candidates = [skill_dir / "SKILL.md", skill_dir / "SKILL.zh-CN.md"]
+    if (skill_dir / "references").is_dir():
+        candidates.extend(sorted((skill_dir / "references").glob("*.md")))
+    for path in candidates:
+        if path.is_file():
+            problems.extend(validate_file_links(skill_dir.parent.parent, path))
+    return problems
+
+
+def extract_fenced_blocks(text: str) -> tuple[list[tuple[str, str]], str | None]:
+    """Return ordered (info string, body) fenced code blocks, or an error."""
+    blocks: list[tuple[str, str]] = []
+    lines = text.splitlines()
+    index = 0
+    while index < len(lines):
+        match = FENCE_OPEN_RE.match(lines[index])
+        if not match:
+            index += 1
             continue
-        text = read_text(path)
-        for match in LINK_RE.finditer(text):
-            target = match.group(1).strip()
-            if not target or target.startswith(("#", "http://", "https://", "mailto:")):
-                continue
-            target = target.split("#", 1)[0]
-            if not target or any(ch in target for ch in ("<", ">", "{", "}", "*")):
-                continue
-            if not (target.endswith(".md") or target.endswith(".json") or target.endswith(".py")):
-                continue
-            resolved = (path.parent / target).resolve()
-            if not resolved.exists():
-                rel = path.relative_to(skill_dir.parent.parent)
-                problems.append(f"{rel}: broken link target '{target}'")
+        start_line = index + 1
+        fence = match.group(2)
+        info = match.group(3).strip()
+        close_re = re.compile(
+            r"^\s*" + re.escape(fence[0]) + "{" + str(len(fence)) + r",}\s*$"
+        )
+        body: list[str] = []
+        index += 1
+        closed = False
+        while index < len(lines):
+            if close_re.match(lines[index]):
+                closed = True
+                index += 1
+                break
+            body.append(lines[index])
+            index += 1
+        if not closed:
+            return blocks, f"unclosed fenced code block starting at line {start_line}"
+        blocks.append((info, "\n".join(body)))
+    return blocks, None
+
+
+def validate_translations(root: Path) -> list[str]:
+    problems: list[str] = []
+    for source_rel, zh_rel in TRANSLATION_PAIRS:
+        source = root / source_rel
+        zh = root / zh_rel
+        if not source.is_file():
+            problems.append(f"{source_rel}: required source missing")
+            continue
+        if not zh.is_file():
+            problems.append(f"{zh_rel}: translation missing")
+            continue
+        text = read_text(zh)
+        if zh_rel.endswith("/SKILL.zh-CN.md") and text.lstrip().startswith("---"):
+            problems.append(
+                f"{zh_rel}: translated skill must not duplicate YAML frontmatter"
+            )
+        source_links = {
+            (source.parent / target).resolve() for target in local_link_targets(source)
+        }
+        zh_links = {
+            (zh.parent / target).resolve() for target in local_link_targets(zh)
+        }
+        if zh.resolve() not in source_links:
+            problems.append(f"{source_rel}: missing language link to '{zh_rel}'")
+        if source.resolve() not in zh_links:
+            problems.append(f"{zh_rel}: missing language link to '{source_rel}'")
+        source_blocks, source_err = extract_fenced_blocks(read_text(source))
+        zh_blocks, zh_err = extract_fenced_blocks(read_text(zh))
+        for rel, error in ((source_rel, source_err), (zh_rel, zh_err)):
+            if error:
+                problems.append(f"{rel}: {error}")
+        if (
+            source_err is None
+            and zh_err is None
+            and source_blocks != zh_blocks
+        ):
+            problems.append(
+                f"{zh_rel}: fenced code blocks differ from '{source_rel}' "
+                f"({len(zh_blocks)} vs {len(source_blocks)})"
+            )
+        # Skill Markdown links are checked by validate_markdown_links.
+        if not source_rel.startswith(("skills/", "extras/")):
+            problems.extend(validate_file_links(root, source))
+            problems.extend(validate_file_links(root, zh))
+    for extra_rel in ("docs/translations.md", "CONTRIBUTING.md"):
+        path = root / extra_rel
+        if path.is_file():
+            problems.extend(validate_file_links(root, path))
     return problems
 
 
@@ -478,6 +645,7 @@ def validate_repo(root: Path) -> list[str]:
                 for gap in release_plan.profile_gaps(doc):
                     problems.append(f".se-harness/release.json: {gap}")
 
+    problems.extend(validate_translations(root))
     problems.extend(check_python_syntax(root))
     return problems
 
@@ -520,6 +688,14 @@ def source_agents_core(source: Path, skills_rel: str) -> str:
     if not path.is_file():
         raise ValueError(f"source AGENTS.md missing: {path}")
     text = read_text(path)
+    # Strip the documentation language switcher from installed consumer copies.
+    text = re.sub(
+        r"^(# AGENTS\.md[ \t]*\r?\n\r?\n)"
+        r"English \| \[简体中文\]\(AGENTS\.zh-CN\.md\)[ \t]*\r?\n\r?\n",
+        r"\1",
+        text,
+        count=1,
+    )
     # Strip the optional local block, including its heading when present.
     text = re.sub(
         r"\n## Local environment notes[ \t]*\r?\n+"

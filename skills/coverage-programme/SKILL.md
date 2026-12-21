@@ -3,8 +3,10 @@ name: coverage-programme
 description: Establish and run a project-wide test coverage programme: measure an honest baseline, set a risk-based goal and an enforced floor, wire the gate into CI, then close gaps with behavioural tests instead of assertion-free line hits. Use when someone asks how much of the code is tested, wants a coverage target or threshold, needs coverage to stop regressing, has a failing coverage gate or ratchet, wants to raise coverage, wants to find untested code, or is choosing or configuring coverage tooling (Vitest/V8, Istanbul, c8, Jest, Bun, Codecov, Stryker). Includes a TypeScript/JavaScript playbook and runnable ratchet, patch-coverage and gap-report scripts. Not for writing one test with no coverage goal, or for a tool benchmark with no repository to measure.
 license: MIT
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
 ---
+
+English | [简体中文](SKILL.zh-CN.md)
 
 # Coverage programme
 

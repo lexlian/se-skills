@@ -3,8 +3,10 @@ name: session-efficiency-retro
 description: Run an evidence-based efficiency retrospective over coding-agent session histories (OpenCode first, plus any harness via a normalized export), then turn the findings into implemented harness improvements in AGENTS.md or scripts/tools. Use whenever the user asks for a session retro or efficiency audit, why agent sessions are slow/expensive or make too many single-tool turns, whether batching or skill-call rules are working, to compare harness efficiency before/after, to mine repeated commands, question waits, compactions, tool errors or explicit skill usage across sessions, or to implement harness fixes from session evidence. Includes a tested OpenCode SQLite adapter, portable export contract, snapshot diffing, rule-based findings and ranked edits with proof metrics. Not for live telemetry dashboards or parsing arbitrary application logs.
 license: MIT
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
 ---
+
+English | [简体中文](SKILL.zh-CN.md)
 
 # Session efficiency retro
 

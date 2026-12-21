@@ -6,11 +6,23 @@ All notable changes to this repository are recorded here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- Simplified Chinese translations: `README.zh-CN.md`, `AGENTS.zh-CN.md`,
+  `docs/lifecycle.zh-CN.md`, `docs/adoption.zh-CN.md`,
+  `docs/playbooks/release.zh-CN.md`, and `SKILL.zh-CN.md` sidecars for all
+  eight core skills and `extras/conda-to-uv`.
+- `docs/translations.md` guide plus deterministic translation checks in
+  `tools/se_harness.py` and unit tests for language links, relative links and
+  fenced code-block parity.
+
 ### Changed
 
 - Removed the machine-specific local environment notes from root `AGENTS.md`
   and private-workspace references from the portability validator and authoring
   docs. Published rules and skills carry no local machine configuration.
+- Patch-bumped `metadata.version` on all eight core skills and the
+  `extras/conda-to-uv` extra for the translation sidecars and language links.
 
 ## [0.1.0] - 2026-12-20
 

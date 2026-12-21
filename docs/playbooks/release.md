@@ -1,5 +1,7 @@
 # Release playbook
 
+English | [简体中文](release.zh-CN.md)
+
 A release is ready when every required evidence category is **observed and
 passing**, not when the version number was bumped. This playbook uses
 [`tools/release_plan.py`](../../tools/release_plan.py), a profile-driven

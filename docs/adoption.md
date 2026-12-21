@@ -1,5 +1,7 @@
 # Adoption
 
+English | [简体中文](adoption.zh-CN.md)
+
 `se_harness.py init` installs the portable harness into an existing repository
 without requiring it to be written in any particular language. It is
 idempotent and never clobbers user content or locally modified installs.
