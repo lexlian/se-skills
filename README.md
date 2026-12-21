@@ -1,10 +1,14 @@
 # se-skills
 
+[![CI](https://github.com/lexlian/se-skills/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/lexlian/se-skills/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
+
 English | [简体中文](README.zh-CN.md)
 
-A portable **software-engineering harness** for coding agents: one router rule
-set, eight phase skills, deterministic checks, repo-local profiles, fixture-
-backed evals, and a release-readiness planner.
+**se-skills** is a portable **software-engineering harness for AI coding agents**:
+one `AGENTS.md` router rule set, eight phase skills, deterministic checks,
+repo-local profiles, fixture-backed evals, and a release-readiness planner.
 
 The goal is to ship correct, maintainable software quickly with minimal human
 intervention. Agents do the work; evidence decides when it is done.
@@ -14,6 +18,20 @@ AGENTS.md  →  routes a task to one phase skill  →  skill judgement + sequenc
 profiles   →  the repository's real commands     →  deterministic tools + checks
 evals      →  frozen prompts, fixtures, rubric    →  keeps skills honest in CI
 ```
+
+## Why se-skills?
+
+- **Portable by contract.** Markdown skills and dependency-free scripts stay
+  tracker-neutral, carry no personal paths or machine settings, and validate
+  their own portability.
+- **Deterministic gates.** Static validation, fixture hashes, executable
+  selftests and unit tests run offline; CI never calls a model.
+- **Evidence over assertions.** Changes end with `Verification: verified` or
+  `Verification: not verified`; releases end with `Release: ready` or
+  `Release: not ready` and still need human approval.
+- **Bilingual and agent-readable.** English sources ship with Simplified
+  Chinese sidecars whose language links and fenced code blocks are checked for
+  parity.
 
 ## What is in the harness
 
@@ -138,6 +156,54 @@ run them. See [docs/authoring.md](docs/authoring.md) for the eval contract.
 - Everything is MIT licensed unless a file says otherwise.
 - Snapshot provenance and drift boundaries are recorded in
   [docs/provenance.md](docs/provenance.md).
+
+## FAQ
+
+### What is se-skills?
+
+`se-skills` is a portable software-engineering harness for AI coding agents. It
+combines an `AGENTS.md` router, eight Markdown phase skills (`SKILL.md`),
+deterministic Python/Node tooling, repo-local profiles, fixture-backed evals,
+translated documentation and a release-readiness planner under the MIT licence.
+
+### Which coding agents does it work with?
+
+Any agent that reads `AGENTS.md` or repository instruction files and can load
+Markdown skills. `init` installs skills to `.agents/skills/<name>/` by default;
+use `--skills-dir` for layouts such as `.claude/skills` or `.opencode/skills`.
+There is no proprietary runtime or API key requirement.
+
+### How is it different from a prompt library or an awesome list?
+
+It is an executable contract, not just prompts. `tools/se_harness.py` validates
+routing, frontmatter, links, portability, eval schemas and fixture hashes;
+`check` runs deterministic selftests and unit tests; phase skills define
+artifacts and explicit verdicts; and `tools/release_plan.py` enforces release
+evidence categories.
+
+### Does it call an LLM or need API keys?
+
+No. CI and `python3 tools/se_harness.py check` run offline deterministic checks
+only. Evals ship frozen prompts, rubrics and fixtures so teams can run
+rubric-backed model evaluations when they choose to.
+
+### Is it tied to a task tracker or stack?
+
+No. Skills are tracker-neutral and accept any work item or ticket source;
+beads/`bd`, GitHub Issues, Jira and JSON exports are adapter examples only.
+Commands, paths and skill names stay portable across repositories.
+
+### Is documentation available in Chinese?
+
+Yes. Start with [README.zh-CN.md](README.zh-CN.md) or
+[AGENTS.zh-CN.md](AGENTS.zh-CN.md); translated docs and `SKILL.zh-CN.md`
+sidecars sit beside their English sources. See
+[docs/translations.md](docs/translations.md) for coverage and sync rules.
+
+### What are the requirements and licence?
+
+Python 3.10+ for the harness CLI. Node 20+ is required for the JavaScript
+selftests and evals. Everything is MIT licensed unless a file says otherwise.
 
 ## Contributing
 

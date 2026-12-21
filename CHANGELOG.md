@@ -21,6 +21,9 @@ All notable changes to this repository are recorded here. The format follows
 - Removed the machine-specific local environment notes from root `AGENTS.md`
   and private-workspace references from the portability validator and authoring
   docs. Published rules and skills carry no local machine configuration.
+- Improved README and Chinese README discoverability with CI/license/Python
+  badges, a "Why se-skills?" summary and an FAQ covering agent compatibility,
+  deterministic checks, evals, tracker neutrality and translations.
 - Patch-bumped `metadata.version` on all eight core skills and the
   `extras/conda-to-uv` extra for the translation sidecars and language links.
 

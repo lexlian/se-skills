@@ -1,8 +1,12 @@
 # se-skills
 
+[![CI](https://github.com/lexlian/se-skills/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/lexlian/se-skills/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
+
 [English](README.md) | 简体中文
 
-为编码代理打造的便携式 **软件工程执行框架（harness）**：一套路由规则、八个阶段技能、确定性检查、仓库本地配置档案、基于固定测试素材的评测，以及一个发布就绪规划器。
+**se-skills** 是面向 AI 编码代理（coding agents）的便携式**软件工程执行框架（software-engineering harness）**：一套 `AGENTS.md` 路由规则、八个阶段技能、确定性检查、仓库本地配置档案、基于固定测试素材的评测，以及发布就绪规划器。
 
 目标是以最少的人工干预，快速交付正确、可维护的软件。代理负责干活；证据决定何时算完成。
 
@@ -11,6 +15,13 @@ AGENTS.md  →  routes a task to one phase skill  →  skill judgement + sequenc
 profiles   →  the repository's real commands     →  deterministic tools + checks
 evals      →  frozen prompts, fixtures, rubric    →  keeps skills honest in CI
 ```
+
+## 为什么选择 se-skills？
+
+- **按契约保持可移植。** Markdown 技能与零依赖脚本不绑定跟踪器，不携带个人路径或机器设置，并会自动校验自身的可移植性。
+- **确定性的门禁。** 静态校验、测试素材哈希、可执行自测与单元测试均可离线运行；CI 从不调用模型。
+- **以证据代替断言。** 变更以 `Verification: verified` 或 `Verification: not verified` 结束；发布以 `Release: ready` 或 `Release: not ready` 结束，并且仍需人工审批。
+- **双语且便于代理阅读。** 英文源文件配有简体中文 sidecar，其语言链接与围栏代码块会校验一致性。
 
 ## 框架内容
 
@@ -108,6 +119,36 @@ CI 从不调用模型。测试素材与确定性脚本离线运行；由评分�
 - 技能中不出现个人路径、代理设置或机器细节。
 - 除非文件另有说明，一切均以 MIT 许可。
 - 快照来源与漂移边界记录在 [docs/provenance.md](docs/provenance.md)（英文）。
+
+## 常见问题
+
+### se-skills 是什么？
+
+`se-skills` 是面向 AI 编码代理的便携式软件工程执行框架。它以 MIT 许可整合了 `AGENTS.md` 路由器、八个 Markdown 阶段技能（`SKILL.md`）、确定性 Python/Node 工具、仓库本地配置档案、基于固定测试素材的评测、翻译文档，以及发布就绪规划器。
+
+### 它能与哪些编码代理配合使用？
+
+任何会读取 `AGENTS.md` 或仓库指令文件、并能加载 Markdown 技能的代理都可以使用。`init` 默认将技能安装到 `.agents/skills/<name>/`；可通过 `--skills-dir` 适配 `.claude/skills` 或 `.opencode/skills` 等布局。不需要专有运行时，也不要求 API 密钥。
+
+### 它与提示词库或 awesome 清单有什么不同？
+
+它是一套可执行的契约，而不只是提示词。`tools/se_harness.py` 会校验路由、frontmatter、链接、可移植性、评测 schema 与测试素材哈希；`check` 运行确定性自测和单元测试；阶段技能定义产物与明确结论；`tools/release_plan.py` 强制执行发布证据类别。
+
+### 它会调用 LLM 或需要 API 密钥吗？
+
+不会。CI 与 `python3 tools/se_harness.py check` 只运行离线的确定性检查。评测附带冻结的提示词、评分标准与测试素材，团队可在需要时自行运行基于评分标准的模型评测。
+
+### 它是否绑定某个任务跟踪器或技术栈？
+
+不绑定。技能对跟踪器保持中立，可接受任意工作项或工单来源；beads/`bd`、GitHub Issues、Jira 与 JSON 导出仅作适配器示例。命令、路径与技能名称在不同仓库之间保持可移植。
+
+### 有中文文档吗？
+
+有。可从 [README.zh-CN.md](README.zh-CN.md) 或 [AGENTS.zh-CN.md](AGENTS.zh-CN.md) 开始；翻译文档与 `SKILL.zh-CN.md` sidecar 与英文原文并排放置。覆盖范围与同步规则见 [docs/translations.md](docs/translations.md)（英文）。
+
+### 环境要求与许可协议是什么？
+
+运行框架 CLI 需要 Python 3.10+；JavaScript 自测与评测需要 Node 20+。除文件另有说明外，一切均以 MIT 许可。
 
 ## 贡献
 
